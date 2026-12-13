@@ -38,16 +38,30 @@ export interface LibraryCategory {
   name: string;
 }
 
+export interface LibraryResourceLink {
+  label: string;
+  url: string;
+  isPrimary?: boolean;
+}
+
 export interface LibraryResourceCard {
   id: number;
   categoryId: string;
   categoryName: string;
-  entity: string;
   title: string;
-  summary: string;
-  metadata: string;
-  url: string;
+  targetAudience: string; // Para quién
+  summary: string; // Resumen de NutriDiversa
+  whereToStart: string; // Por dónde empezar
+  source: string; // Fuente
+  links: LibraryResourceLink[];
+  reviewDate?: string; // Fecha de revisión
+  internalNote?: string; // Para la persona responsable de la web
+  pendingValidation?: boolean;
   clinicalNotice?: string;
+  // Campos retrocompatibles opcionales:
+  entity?: string;
+  metadata?: string;
+  url?: string;
 }
 
 export interface GuideArticle {

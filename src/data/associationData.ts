@@ -218,132 +218,251 @@ export const LIBRARY_CATEGORIES: LibraryCategory[] = [
 ];
 
 /**
- * ÚNICAMENTE las 10 fichas iniciales verificadas de la Biblioteca NutriDiversa (formato uniforme)
+ * ÚNICAMENTE las 10 fichas iniciales verificadas de la Biblioteca NutriDiversa (formato y textos oficiales)
  */
 export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
   {
     id: 1,
     categoryId: 'alimentacion-salud-general',
     categoryName: 'Alimentación y salud general',
-    entity: 'Agencia Española de Seguridad Alimentaria y Nutrición (AESAN)',
     title: 'Recomendaciones dietéticas saludables y sostenibles',
+    targetAudience: 'Población general.',
     summary:
-      'Orientaciones oficiales de referencia nutricional en España que sirven de base para adaptar menús cotidianos en hogares y centros de apoyo a personas con discapacidad.',
-    metadata:
-      'Tipo: portal y guía oficial · Publicación: 2022 · Destinatarios: familias y personas cuidadoras · Revisión web: 22/11/2026',
-    url: 'https://aesan.gob.es/nutricion/recomendaciones-dieteticas',
+      'Ideas para elegir alimentos y para comprar, cocinar y comer de forma saludable y sostenible. Incluye recomendaciones sobre actividad física.',
+    whereToStart: '«Algunas ideas prácticas», página 16.',
+    source: 'AESAN, 2022.',
+    reviewDate: '22/11/2026',
+    links: [
+      {
+        label: 'Abrir la guía de recomendaciones de la AESAN (PDF)',
+        url: 'https://www.aesan.gob.es/AECOSAN/docs/documentos/nutricion/RECOMENDACIONES_DIETETICAS.pdf',
+        isPrimary: true,
+      },
+    ],
+    entity: 'AESAN, 2022',
+    metadata: 'Fuente: AESAN, 2022 · Revisión: 22/11/2026',
+    url: 'https://www.aesan.gob.es/AECOSAN/docs/documentos/nutricion/RECOMENDACIONES_DIETETICAS.pdf',
   },
   {
     id: 2,
     categoryId: 'alimentacion-salud-general',
     categoryName: 'Alimentación y salud general',
-    entity: 'Agencia Española de Seguridad Alimentaria y Nutrición (AESAN)',
-    title: 'Recursos de alimentación saludable para el entorno familiar',
+    title: 'Recursos de alimentación saludable para las familias',
+    targetAudience: 'Familias con niños, niñas y adolescentes.',
     summary:
-      'Materiales visuales y documentos públicos sobre planificación de comidas saludables en la infancia y adolescencia, útiles como apoyo visual para familias de menores con necesidades de apoyo.',
-    metadata:
-      'Tipo: colección de recursos · Publicación: 2023 · Destinatarios: familias y apoyos cotidianos · Revisión web: 22/11/2026',
-    url: 'https://aesan.gob.es/nutricion/recomendaciones-dieteticas/familias',
+      'La AESAN reúne folletos, vídeos y otros materiales sobre alimentación y actividad física.',
+    whereToStart: 'Busca el material que corresponda a la edad que te interesa.',
+    source: 'AESAN. Colección en línea con materiales de distintos años.',
+    reviewDate: '22/11/2026',
+    links: [
+      {
+        label: 'Abrir los recursos para familias de la AESAN',
+        url: 'https://www.aesan.gob.es/AECOSAN/web/nutricion/seccion/familias.htm',
+        isPrimary: true,
+      },
+    ],
+    entity: 'AESAN',
+    metadata: 'Fuente: AESAN · Colección en línea · Revisión: 22/11/2026',
+    url: 'https://www.aesan.gob.es/AECOSAN/web/nutricion/seccion/familias.htm',
   },
   {
     id: 3,
     categoryId: 'discapacidad-intelectual-desarrollo',
     categoryName: 'Discapacidad intelectual y del desarrollo',
-    entity: 'Plena inclusión España',
-    title: 'Guías de salud para todos en lectura fácil',
-    summary:
-      'Colección de documentos de promoción de la salud y hábitos cotidianos adaptados a Lectura Fácil y validados directamente por personas con discapacidad intelectual y del desarrollo.',
-    metadata:
-      'Tipo: colección en Lectura Fácil · Publicación: 2020 · Destinatarios: personas con discapacidad intelectual y familias · Revisión web: 22/11/2026',
-    url: 'https://www.buenaspracticas.plenainclusion.org/practicas/guias-de-salud-para-todos-en-lectura-facil',
+    title: 'Guías de salud y bienestar en lectura fácil',
+    targetAudience: 'Personas con discapacidad intelectual y quienes las acompañan.',
+    summary: 'Esta colección reúne guías en lectura fácil sobre salud y bienestar.',
+    whereToStart: '«Saber más sobre disfagia» explica qué significa tener dificultad para tragar.',
+    source: 'Plena inclusión Región de Murcia. Colección en línea.',
+    reviewDate: '22/11/2026',
+    links: [
+      {
+        label: 'Abrir las guías en lectura fácil de Plena inclusión Región de Murcia',
+        url: 'https://plenainclusionmurcia.org/publicaciones/guias-de-salud-y-bienestar-en-lectura-facil/',
+        isPrimary: true,
+      },
+    ],
+    entity: 'Plena inclusión Región de Murcia',
+    metadata: 'Fuente: Plena inclusión Región de Murcia · Colección en línea · Revisión: 22/11/2026',
+    url: 'https://plenainclusionmurcia.org/publicaciones/guias-de-salud-y-bienestar-en-lectura-facil/',
   },
   {
     id: 4,
     categoryId: 'autismo',
     categoryName: 'Autismo',
-    entity: 'Confederación Autismo España · Arancha Arroyo',
     title: 'Mitos sobre alimentación y autismo',
+    targetAudience: 'Personas autistas y familias.',
     summary:
-      'Artículo divulgativo basado en la evidencia científica sobre alimentación en el espectro autista que desmiente dietas milagro o restrictivas sin indicación médica.',
-    metadata:
-      'Tipo: artículo divulgativo · Autora: Arancha Arroyo · Destinatarios: familias y personas autistas · Revisión web: 22/11/2026',
+      'El artículo revisa afirmaciones frecuentes en internet sobre dietas, suplementos y autismo. También explica por qué las preferencias y las dificultades al comer varían de una persona a otra.',
+    whereToStart: 'Lee el apartado «Mitos sobre alimentación y autismo».',
+    source: 'Arancha Arroyo Chaves, Confederación Autismo España, 2023.',
+    reviewDate: '22/11/2026',
+    links: [
+      {
+        label: 'Leer «Mitos sobre alimentación y autismo»',
+        url: 'https://autismo.org.es/actualidad/noticias/mitos-alimentacion-autismo/',
+        isPrimary: true,
+      },
+    ],
+    entity: 'Arancha Arroyo Chaves, Confederación Autismo España, 2023',
+    metadata: 'Fuente: Arancha Arroyo Chaves, Confederación Autismo España, 2023 · Revisión: 22/11/2026',
     url: 'https://autismo.org.es/actualidad/noticias/mitos-alimentacion-autismo/',
   },
   {
     id: 5,
     categoryId: 'autismo',
     categoryName: 'Autismo',
-    entity: 'Confederación Autismo España',
     title: 'El cuidado de mi salud',
+    targetAudience: 'Personas autistas mayores, sus familias y quienes las acompañan.',
     summary:
-      'Guía práctica y accesible sobre promoción de la salud para personas en el espectro autista, con apartados específicos sobre alimentación saludable, bienestar y apoyos cotidianos.',
-    metadata:
-      'Tipo: guía en PDF · Publicación: 2022 · Destinatarios: personas con autismo, familias y apoyos · Revisión web: 22/11/2026',
-    url: 'https://autismo.org.es/wp-content/uploads/2022/05/guia_el_cuidado_de_mi_salud_a5_web.pdf',
+      'La guía trata hábitos cotidianos como la alimentación, la actividad física y la higiene.',
+    whereToStart:
+      'Alimentación, desde la página 6 en la versión en lectura fácil y desde la página 56 en la guía completa.',
+    source:
+      'Guía completa: Ruth Vidriales Fernández, Marta Plaza Sanz, Cristina Gutiérrez Ruiz y Cristina Hernández Layna. Confederación Autismo España, segunda edición, 2019. Adaptación: Paloma Contreras, Guillermo Benito Ruiz y M.ª Luisa Pinos López. Real Patronato sobre Discapacidad, 2024.',
+    reviewDate: '22/11/2026',
+    links: [
+      {
+        label: 'Abrir «El cuidado de mi salud» en lectura fácil (PDF)',
+        url: 'https://www.cedd.net/es/documentacion/monografias/el-cuidado-de-mi-salud-guia-en-lectura-facil-para-personas-con-trastorno-del-espectro-del-autismo/584614/',
+        isPrimary: true,
+      },
+      {
+        label: 'Abrir la guía completa «El cuidado de mi salud» (PDF)',
+        url: 'https://autismo.org.es/wp-content/uploads/2022/05/guia_el_cuidado_de_mi_salud_a5_web.pdf',
+        isPrimary: false,
+      },
+    ],
+    entity: 'Confederación Autismo España / Real Patronato sobre Discapacidad',
+    metadata: 'Guía original 2019 · Adaptación 2024 · Revisión: 22/11/2026',
+    url: 'https://www.cedd.net/es/documentacion/monografias/el-cuidado-de-mi-salud-guia-en-lectura-facil-para-personas-con-trastorno-del-espectro-del-autismo/584614/',
   },
   {
     id: 6,
     categoryId: 'discapacidad-fisica-neurologica-deglucion',
     categoryName: 'Discapacidad física, neurológica y deglución',
-    entity: 'Centro de Referencia Estatal de Atención al Daño Cerebral (CEADAC - IMSERSO)',
     title: 'Guía de nutrición de personas con disfagia',
-    summary:
-      'Documento práctico sobre dificultades en la deglución (disfagia neurógena), adaptación segura de texturas y consistencias, hidratación y postura durante las comidas.',
-    metadata:
-      'Tipo: guía técnica y familiar · Publicación: 2017 · Destinatarios: personas con disfagia, familias y cuidadores · Revisión web: 22/11/2026',
-    url: 'https://ceadac.imserso.es/web/ceadac/informacion-documentacion/base-datos-ceadac/informacion-de-la-publicacion/-/asset_publisher/i2QqNX6zWINA/content/gu%C3%ADa-de-nutrici%C3%B3n-de-personas-con-disfagia-2017/20123?redirect=%2Fweb%2Fceadac%2Finformacion-documentacion%2Fbase-datos-ceadac',
+    targetAudience: 'Personas con daño cerebral adquirido y quienes las acompañan.',
+    summary: 'La guía explica qué es la disfagia y aborda los cuidados durante las comidas.',
+    whereToStart: 'La ficha de la entidad editora contiene el resumen y el acceso a la guía completa.',
+    source: 'CEADAC–Imserso, 2017.',
+    reviewDate: '22/11/2026',
+    pendingValidation: true,
+    internalNote:
+      'En vista previa, marcada como pendiente de validación. Antes de volver a destacar la guía para familias, queda por contrastar la vigencia de las recomendaciones sobre texturas y líquidos.',
+    links: [
+      {
+        label: 'Consultar la ficha de la guía de disfagia del CEADAC',
+        url: 'https://ceadac.imserso.es/web/ceadac/informacion-documentacion/base-datos-ceadac/informacion-de-la-publicacion/-/asset_publisher/i2QqNX6zWINA/content/gu%C3%ADa-de-nutrici%C3%B3n-de-personas-con-disfagia-2017/20123',
+        isPrimary: true,
+      },
+    ],
     clinicalNotice:
-      'Este recurso ofrece información general. Para tomar decisiones sobre la alimentación o la salud de una persona concreta, consulta con el equipo sanitario que conoce el caso.',
+      'Pendiente de validación técnica sobre vigencia de texturas y líquidos. Consulte siempre con el equipo sanitario.',
+    entity: 'CEADAC–Imserso, 2017',
+    metadata: 'Fuente: CEADAC–Imserso, 2017 · Pendiente de validación · Revisión: 22/11/2026',
+    url: 'https://ceadac.imserso.es/web/ceadac/informacion-documentacion/base-datos-ceadac/informacion-de-la-publicacion/-/asset_publisher/i2QqNX6zWINA/content/gu%C3%ADa-de-nutrici%C3%B3n-de-personas-con-disfagia-2017/20123',
   },
   {
     id: 7,
     categoryId: 'discapacidad-fisica-neurologica-deglucion',
     categoryName: 'Discapacidad física, neurológica y deglución',
-    entity: 'Federación ASPACE Castellano Leonesa',
-    title: 'Guía para una correcta alimentación en personas con parálisis cerebral o trastornos neurológicos',
+    title: 'Comer es más que alimentarse',
+    targetAudience: 'Personas con parálisis cerebral y sus familias.',
     summary:
-      'Guía especializada sobre alimentación segura, deglución y apoyo nutricional en personas con parálisis cerebral y discapacidades neurológicas afines.',
-    metadata:
-      'Tipo: guía institucional · Autoras: Raquel Aceves Díez, María Yolanda González Alonso y Mónica Elena Cano Rosás · 1ª edición, noviembre de 2018 · Revisión web: 22/11/2026',
-    url: 'https://www.saludcastillayleon.es/profesionales/en/coordinacion-sociosanitaria/noticias-12de21/federacion-aspace-castellano-leonesa-publicado-guia-correct',
-    clinicalNotice:
-      'Este recurso ofrece información general. Para tomar decisiones sobre la alimentación o la salud de una persona concreta, consulta con el equipo sanitario que conoce el caso.',
+      'La guía aborda la alimentación en casa y fuera de casa e incorpora la experiencia de personas con parálisis cerebral.',
+    whereToStart: 'En la página de ASPACE, abre el enlace a la versión en lectura fácil.',
+    source: 'Confederación ASPACE. Guía original de 2020, versión en lectura fácil de 2023.',
+    reviewDate: '22/11/2026',
+    internalNote:
+      'Versión en lectura fácil como recurso principal. La guía de 2018 de Federación ASPACE Castellano Leonesa queda como enlace adicional.',
+    links: [
+      {
+        label: 'Consultar «Comer es más que alimentarse» en ASPACE (Lectura fácil)',
+        url: 'https://aspace.org/publicaciones/comer-es-mas-que-alimentarse',
+        isPrimary: true,
+      },
+      {
+        label: 'Consultar la guía técnica de la Federación ASPACE Castellano Leonesa (2018)',
+        url: 'https://www.saludcastillayleon.es/profesionales/en/coordinacion-sociosanitaria/noticias-12de21/federacion-aspace-castellano-leonesa-publicado-guia-correct',
+        isPrimary: false,
+      },
+    ],
+    entity: 'Confederación ASPACE',
+    metadata: 'Guía original 2020 · Lectura fácil 2023 · Revisión: 22/11/2026',
+    url: 'https://aspace.org/publicaciones/comer-es-mas-que-alimentarse',
   },
   {
     id: 8,
     categoryId: 'discapacidad-sensorial',
     categoryName: 'Discapacidad sensorial',
-    entity: 'Comité Científico de la AESAN',
     title: 'Discapacidad visual, hábitos alimentarios y estado nutricional',
+    targetAudience:
+      'Personas interesadas en la accesibilidad de la información alimentaria, entidades y profesionales.',
     summary:
-      'Informe oficial que analiza las barreras en la compra, etiquetado, preparación de alimentos y estado nutricional en personas con discapacidad visual.',
-    metadata:
-      'Tipo: ficha del informe completo en Dialnet · Publicación: 2022 · Destinatarios: personas con discapacidad visual y profesionales · Revisión web: 22/11/2026',
-    url: 'https://dialnet.unirioja.es/servlet/articulo?codigo=8482230',
+      'El informe estudia barreras que encuentran las personas con discapacidad visual y propone mejorar el acceso a la información nutricional de los alimentos.',
+    whereToStart: 'Lee el resumen al principio del PDF.',
+    source:
+      'Comité Científico de la AESAN. Informe aprobado en 2021 y publicado en la revista del Comité en 2022.',
+    reviewDate: '22/11/2026',
+    links: [
+      {
+        label: 'Abrir el informe oficial de la AESAN (PDF)',
+        url: 'https://www.aesan.gob.es/AECOSAN/docs/documentos/seguridad_alimentaria/evaluacion_riesgos/informes_comite/DISCAPACIDAD_VISUAL.pdf',
+        isPrimary: true,
+      },
+    ],
+    entity: 'Comité Científico de la AESAN',
+    metadata: 'Aprobado 2021 · Publicado 2022 · Revisión: 22/11/2026',
+    url: 'https://www.aesan.gob.es/AECOSAN/docs/documentos/seguridad_alimentaria/evaluacion_riesgos/informes_comite/DISCAPACIDAD_VISUAL.pdf',
   },
   {
     id: 9,
     categoryId: 'enfermedades-raras',
     categoryName: 'Enfermedades raras',
+    title: 'Buscador de enfermedades raras de Orphanet',
+    targetAudience: 'Personas con enfermedades raras, familias y profesionales.',
+    summary: 'Orphanet permite buscar una enfermedad por su nombre y consultar la información disponible.',
+    whereToStart: 'Escribe en el buscador el nombre de la enfermedad que quieres consultar.',
+    source: 'Orphanet. Base de datos en línea.',
+    reviewDate: '22/11/2026',
+    links: [
+      {
+        label: 'Buscar una enfermedad rara en Orphanet',
+        url: 'https://www.orpha.net/es/disease/list',
+        isPrimary: true,
+      },
+    ],
     entity: 'Orphanet (Consorcio Europeo de Enfermedades Raras)',
-    title: 'Base de conocimiento sobre enfermedades raras',
-    summary:
-      'Directorio oficial en español con información revisada por expertos sobre enfermedades poco frecuentes, muchas de ellas con implicaciones metabólicas, digestivas o nutricionales.',
-    metadata:
-      'Tipo: base de datos oficial · Publicación: actualización continua · Destinatarios: personas afectadas, familias y profesionales · Revisión web: 22/11/2026',
+    metadata: 'Base de datos en línea · Revisión: 22/11/2026',
     url: 'https://www.orpha.net/es/disease/list',
   },
   {
     id: 10,
     categoryId: 'enfermedades-raras',
     categoryName: 'Enfermedades raras',
-    entity:
-      'Centro de Referencia Estatal de Atención a Personas con Enfermedades Raras y sus Familias (CREER - IMSERSO)',
     title: 'Enfermedades raras en la escuela',
+    targetAudience: 'Familias y equipos educativos.',
     summary:
-      'Guía práctica de orientación para facilitar la inclusión educativa, la coordinación con las familias y la atención a necesidades específicas de alimentación y salud en el entorno escolar.',
-    metadata:
-      'Tipo: guía en PDF · Publicación: 2016 · Destinatarios: familias y comunidad educativa · Revisión web: 22/11/2026',
+      'La guía facilita recursos a la comunidad educativa para apoyar la participación escolar del alumnado con enfermedades raras.',
+    whereToStart:
+      'Abre la guía de apoyo escolar. Para ampliar la información sobre inclusión educativa, consulta «Educar en red».',
+    source: 'CREER–Imserso, 2020. Guía complementaria «Educar en red», CREER y FEDER, 2023.',
+    reviewDate: '22/11/2026',
+    links: [
+      {
+        label: 'Abrir «Enfermedades raras en la escuela» (PDF)',
+        url: 'https://creenfermedadesraras.imserso.es/documents/20123/758170/enfermedadesrarasescuelacreer.pdf/e1d964d3-b23f-14f3-8afe-e120511ef7c4?t=1651603567047',
+        isPrimary: true,
+      },
+      {
+        label: 'Consultar «Educar en red» (CREER y FEDER)',
+        url: 'https://enfermedades-raras.org/actualidad/noticias/educar-en-red-una-guia-para-la-inclusion-educativa-del-alumnado-con-enfermedades-raras',
+        isPrimary: false,
+      },
+    ],
+    entity: 'CREER–Imserso / FEDER',
+    metadata: 'CREER–Imserso, 2020 · «Educar en red», 2023 · Revisión: 22/11/2026',
     url: 'https://creenfermedadesraras.imserso.es/documents/20123/758170/enfermedadesrarasescuelacreer.pdf/e1d964d3-b23f-14f3-8afe-e120511ef7c4?t=1651603567047',
   },
 ];
