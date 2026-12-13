@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
   const [cookieStatusMsg, setCookieStatusMsg] = useState<string | null>(null);
 
   const footerLinks: { label: string; href: string }[] = [
-    { label: 'Biblioteca', href: '/#biblioteca' },
+    { label: 'Biblioteca', href: '/biblioteca' },
     { label: 'Contacto', href: '/contacto' },
     { label: 'Transparencia', href: '/transparencia' },
     { label: 'Privacidad', href: '/privacidad' },
@@ -64,82 +64,41 @@ export const Footer: React.FC = () => {
   return (
     <footer
       role="contentinfo"
-      className="bg-[#1D3532] text-white border-t border-[#1D3532] mt-auto"
+      className="bg-[#1D3532] text-white border-t border-[#1D3532] mt-auto py-2.5 px-4 sm:px-6 lg:px-8 text-xs shrink-0"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-          {/* Columna de identidad oficial (sin dirección de vivienda particular) */}
-          <div className="space-y-2 text-sm sm:text-base leading-relaxed">
-            <p className="font-bold text-lg text-white">
-              NutriDiversa — Asociación de Nutrición en la Discapacidad
-            </p>
-            <p className="text-white/95">
-              Asociación sin ánimo de lucro de ámbito estatal · NIF G22670707 · Registro Nacional
-              de Asociaciones nº 632919 · Sede en Alicante
-            </p>
-            <p className="text-white/90 text-sm">
-              Correo de contacto oficial:{' '}
-              <a
-                href="mailto:info@nutridiversa.org"
-                className="underline font-bold text-white hover:text-[#EAF5EF] inline-flex items-center min-h-[24px] py-1"
-              >
-                info@nutridiversa.org
-              </a>
-            </p>
-          </div>
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-white/90">
+          <span className="font-bold text-white">NutriDiversa</span>
+          <span>RNA nº 632919 · NIF G22670707</span>
+          <span className="hidden md:inline">Sede: Alicante</span>
+          <a href="mailto:info@nutridiversa.org" className="underline font-bold text-white hover:text-[#EAF5EF]">
+            info@nutridiversa.org
+          </a>
+        </div>
 
-          {/* Enlaces a Biblioteca (#biblioteca), contacto, transparencia, privacidad, accesibilidad y cookies */}
-          <div className="flex flex-col items-start lg:items-end gap-2">
-            <nav
-              aria-label="Enlaces institucionales, Biblioteca y textos legales"
-              className="flex flex-wrap items-center gap-x-2 gap-y-1.5"
+        <nav aria-label="Enlaces legales y pie de página" className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {footerLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={(e) => handleLinkClick(e, link.href)}
+              className="text-white/80 hover:text-white underline hover:no-underline px-1 py-0.5"
             >
-              {footerLinks.map((link) => {
-                const isActive = activeRoute === link.href;
-                return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={(e) => handleLinkClick(e, link.href)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-bold transition-colors ${
-                      isActive
-                        ? 'bg-white/20 text-white underline'
-                        : 'text-white/95 hover:bg-white/10 hover:text-white'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                );
-              })}
-
-              <button
-                type="button"
-                onClick={() => {
-                  setCookieModalOpen(true);
-                  setCookieStatusMsg(null);
-                }}
-                className="inline-flex items-center gap-1.5 justify-center min-h-[44px] px-3.5 py-2 rounded-lg text-sm font-bold border border-white/35 text-white hover:bg-white/10 transition-colors"
-              >
-                <Settings className="w-4 h-4" aria-hidden="true" />
-                <span>Configurar cookies</span>
-              </button>
-            </nav>
-          </div>
-        </div>
-
-        {/* Junta Directiva literal en bloque institucional del pie */}
-        <div className="pt-6 border-t border-white/15 text-xs sm:text-sm text-white/85 flex flex-wrap items-center justify-between gap-4">
-          <p className="leading-relaxed">
-            <strong className="text-white">Junta Directiva:</strong>{' '}
-            {BOARD_MEMBERS.map((m, idx) => (
-              <span key={m.id}>
-                {m.role}: <strong className="text-white">{m.name}</strong>
-                {idx < BOARD_MEMBERS.length - 1 ? ' · ' : ''}
-              </span>
-            ))}
-          </p>
-        </div>
+              {link.label}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              setCookieModalOpen(true);
+              setCookieStatusMsg(null);
+            }}
+            className="text-white/80 hover:text-white inline-flex items-center gap-1 px-1 py-0.5 ml-1"
+          >
+            <Settings className="w-3 h-3" />
+            <span>Cookies</span>
+          </button>
+        </nav>
       </div>
 
       {/* Modal de Configuración de Cookies conforme a la Guía de la AEPD */}

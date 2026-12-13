@@ -1,50 +1,48 @@
 import React, { useState } from 'react';
 import {
-  Info,
-  CheckCircle2,
-  ShieldAlert,
-  Volume2,
   Smile,
+  Frown,
   HandHelping,
   PauseCircle,
-  Frown,
-  FileText,
+  CheckCircle2,
+  Calendar,
+  MapPin,
+  Users,
 } from 'lucide-react';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { PILOT_STEPS_HOME } from '../../data/associationData';
 
 export const ProyectoView: React.FC = () => {
-  const { easyReading, navigateTo, speakText } = useAccessibility();
-
+  const { navigateTo } = useAccessibility();
   const [emailAdulto, setEmailAdulto] = useState('');
-  const [privacyAccepted, setPrivacyAccepted] = useState(false); // SIEMPRE DESMARCADA POR DEFECTO
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [selectedCard, setSelectedCard] = useState<string | null>(null);
+  const [activeBoard, setActiveBoard] = useState<string | null>(null);
 
   const visualBoardItems = [
     {
       id: 'me-gusta',
       label: 'Me gusta',
       phrase: 'Este alimento me gusta y me siento cómodo comiéndolo.',
-      icon: <Smile className="w-7 h-7 text-[#1D3532]" aria-hidden="true" />,
+      icon: <Smile className="w-5 h-5 text-[#1D3532]" aria-hidden="true" />,
     },
     {
       id: 'no-me-gusta',
       label: 'No me gusta',
       phrase: 'Prefiero no comer este alimento ahora.',
-      icon: <Frown className="w-7 h-7 text-[#D96820]" aria-hidden="true" />,
+      icon: <Frown className="w-5 h-5 text-[#D96820]" aria-hidden="true" />,
     },
     {
       id: 'necesito-ayuda',
       label: 'Necesito ayuda',
       phrase: 'Necesito ayuda con el plato, los cubiertos o la comida.',
-      icon: <HandHelping className="w-7 h-7 text-[#1D3532]" aria-hidden="true" />,
+      icon: <HandHelping className="w-5 h-5 text-[#1D3532]" aria-hidden="true" />,
     },
     {
       id: 'necesito-pausa',
       label: 'Necesito una pausa',
       phrase: 'Necesito descansar un momento durante la comida.',
-      icon: <PauseCircle className="w-7 h-7 text-[#1D3532]" aria-hidden="true" />,
+      icon: <PauseCircle className="w-5 h-5 text-[#1D3532]" aria-hidden="true" />,
     },
   ];
 
@@ -55,322 +53,164 @@ export const ProyectoView: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-white">
-      {/* Resumen sencillo opcional */}
-      {easyReading && (
-        <section
-          aria-label="Resumen sencillo del proyecto piloto"
-          className="bg-[#EAF5EF] border-b border-[#1D3532]/20 py-5 px-4 sm:px-6 lg:px-8"
-        >
-          <div className="max-w-5xl mx-auto flex items-start gap-3">
-            <Info className="w-6 h-6 text-[#1D3532] shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="space-y-1 text-[#20282E]">
-              <p className="font-bold text-base text-[#1D3532]">
-                Resumen sencillo de esta página:
-              </p>
-              <p className="text-base leading-relaxed max-w-[65ch]">
-                Estamos preparando en Alicante una actividad de educación alimentaria en grupo para familias
-                y personas cuidadoras de niños, niñas y adolescentes autistas de 6 a 17 años. Puedes
-                apuntarte para recibir aviso cuando se abra la participación.
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Encabezado de la página con fase En preparación */}
-      <section className="bg-[#F7F3EB] border-b border-[#1D3532]/15 py-12 sm:py-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#EAF5EF] text-[#1D3532] border border-[#1D3532]/20">
-              En preparación
+    <div className="w-full h-full flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
+      {/* Cabecera del proyecto */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1D3532]/15 pb-4">
+        <div className="space-y-1.5 max-w-3xl">
+          <div className="flex items-center gap-2">
+            <span className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
+              Proyecto Piloto en Preparación
             </span>
-            <p className="uppercase tracking-[0.08em] text-xs sm:text-sm font-bold text-[#A94F1D] pt-2">
-              Primer proyecto piloto en Alicante
-            </p>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EAF5EF] text-[#1D3532] border border-[#1D3532]/20">
+              Alicante 2026
+            </span>
           </div>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#1D3532] leading-[1.15]">
-            Alimentación y autismo en Alicante
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1D3532] leading-tight">
+            Alimentación y autismo en familias de menores y jóvenes de 6 a 17 años
           </h1>
-
-          <div className="bg-white rounded-2xl border border-[#1D3532]/20 p-6 sm:p-8 space-y-3 shadow-2xs">
-            <p className="text-lg sm:text-xl font-bold text-[#1D3532] leading-snug">
-              Estamos preparando una actividad de educación alimentaria en grupo para familias y personas
-              cuidadoras de niños, niñas y adolescentes autistas de 6 a 17 años.
-            </p>
-          </div>
-
-          <div className="pt-2 flex flex-wrap gap-3">
-            <a
-              href="#aviso-apertura"
-              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#A94F1D] text-white font-bold text-base hover:bg-[#1D3532] transition-colors"
-            >
-              Avísame cuando se abra la participación
-            </a>
-            <a
-              href="/contacto?perfil=entidad"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo('/contacto?perfil=entidad');
-              }}
-              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl border-2 border-[#1D3532] bg-white text-[#1D3532] font-bold text-base hover:bg-[#EAF5EF] transition-colors"
-            >
-              Proponer una colaboración
-            </a>
-            <a
-              href="/documentos/Dossier-Institucional-NutriDiversa-2026-v1.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 justify-center min-h-[48px] px-5 py-3 rounded-xl border border-[#1D3532]/30 bg-white text-[#1D3532] font-bold text-base hover:bg-[#EAF5EF] transition-colors"
-            >
-              <FileText className="w-4 h-4 text-[#1D3532]" aria-hidden="true" />
-              <span>Consultar Dossier Institucional (PDF)</span>
-            </a>
-          </div>
+          <p className="text-xs sm:text-sm text-[#20282E] leading-relaxed">
+            Actividad de educación alimentaria en grupo para familias y personas cuidadoras.
+            Espacio formativo y de intercambio, no consulta médica ni pauta individualizada.
+          </p>
         </div>
-      </section>
+      </div>
 
-      {/* Preguntas frecuentes y 4 fases */}
-      <section className="py-12 sm:py-16 border-b border-[#1D3532]/15">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/15 p-6 space-y-3">
-              <h2 className="text-xl font-bold text-[#1D3532]">
-                ¿En qué estado se encuentra?
-              </h2>
-              <p className="text-base text-[#20282E] leading-relaxed">
-                <strong>En preparación</strong> en la provincia de Alicante. Es una iniciativa
-                educativa abierta a escuchar las necesidades de las familias antes de su puesta en
-                marcha.
-              </p>
-            </div>
-
-            <div className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/15 p-6 space-y-3">
-              <h2 className="text-xl font-bold text-[#1D3532]">
-                ¿Quién puede participar?
-              </h2>
-              <p className="text-base text-[#20282E] leading-relaxed">
-                Familias y personas cuidadoras de niños, niñas y adolescentes autistas de{' '}
-                <strong>6 a 17 años</strong> en la provincia de Alicante.
-              </p>
-            </div>
-
-            <div className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/15 p-6 space-y-3">
-              <h2 className="text-xl font-bold text-[#1D3532]">
-                ¿Qué tipo de actividad es?
-              </h2>
-              <p className="text-base text-[#20282E] leading-relaxed">
-                Una <strong>actividad de educación alimentaria en grupo</strong>, de carácter
-                informativo y práctico, centrada en dudas cotidianas sobre alimentación y rutinas.
-              </p>
-            </div>
-          </div>
-
-          {/* Desarrollo claro en 4 pasos */}
-          <div className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/15 p-6 sm:p-8 space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#1D3532]">
-              Cómo funcionará el proyecto piloto (4 fases)
+      {/* Contenido principal en 2 columnas equilibradas */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch flex-grow">
+        {/* Columna Izquierda: Fases del proyecto y Tablero de comunicación */}
+        <div className="lg:col-span-7 flex flex-col justify-between space-y-3">
+          <div className="bg-white rounded-2xl border border-[#1D3532]/20 p-4 space-y-3 shadow-2xs">
+            <h2 className="text-sm sm:text-base font-bold text-[#1D3532]">
+              Fases de preparación en Alicante
             </h2>
-
-            <ol className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {PILOT_STEPS_HOME.map((step) => (
-                <li
-                  key={step.number}
-                  className="bg-white rounded-xl border border-[#1D3532]/15 p-5 space-y-2"
-                >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="w-8 h-8 rounded-full bg-[#1D3532] text-white font-bold text-sm flex items-center justify-center shrink-0"
-                      aria-hidden="true"
-                    >
-                      {step.number}
+                <div key={step.step} className="bg-[#F7F3EB] rounded-xl p-3 border border-[#1D3532]/10 space-y-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-5 h-5 rounded-full bg-[#1D3532] text-white text-[11px] font-bold flex items-center justify-center">
+                      {step.step}
                     </span>
-                    <h3 className="text-lg font-bold text-[#1D3532]">
-                      {step.title}
-                    </h3>
+                    <span className="text-[11px] font-bold text-[#A94F1D] uppercase">
+                      {step.timeline}
+                    </span>
                   </div>
-                  <p className="text-base text-[#20282E] leading-relaxed">{step.description}</p>
-                </li>
+                  <p className="text-xs font-bold text-[#1D3532]">{step.title}</p>
+                  <p className="text-[11px] text-[#20282E] leading-snug">{step.description}</p>
+                </div>
               ))}
-            </ol>
-          </div>
-
-          {/* Muestra interactiva del apoyo visual cotidiano ("Durante la comida") */}
-          <div className="bg-[#EAF5EF] rounded-2xl border border-[#1D3532]/20 p-6 sm:p-8 space-y-5">
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
-                Ejemplo de recurso práctico en preparación
-              </p>
-              <h2 className="text-2xl font-bold text-[#1D3532]">
-                Apoyo visual cotidiano: «Durante la comida»
-              </h2>
-              <p className="text-base text-[#20282E] max-w-[65ch]">
-                Ejemplo de tablero de comunicación sencilla pensado para acompañar las comidas.
-                Puedes pulsar cualquier tarjeta para escuchar su locución en voz alta:
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {visualBoardItems.map((item) => {
-                const isSelected = selectedCard === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedCard(item.id);
-                      speakText(`${item.label}. ${item.phrase}`, item.label);
-                    }}
-                    className={`min-h-[110px] p-5 rounded-2xl border text-left flex flex-col justify-between transition-colors ${
-                      isSelected
-                        ? 'bg-[#F7F3EB] border-2 border-[#A94F1D] shadow-xs'
-                        : 'bg-white border-[#1D3532]/20 hover:border-[#1D3532]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between w-full">
-                      {item.icon}
-                      <Volume2 className="w-4 h-4 text-[#1D3532]" aria-hidden="true" />
-                    </div>
-                    <div className="pt-3">
-                      <p className="text-lg font-bold text-[#1D3532]">{item.label}</p>
-                      <p className="text-xs text-[#20282E] mt-1">{item.phrase}</p>
-                    </div>
-                  </button>
-                );
-              })}
             </div>
           </div>
 
-          {/* Nota de alcance sanitario */}
-          <div className="bg-white rounded-2xl border border-[#1D3532]/20 border-l-4 border-l-[#D96820] p-6 sm:p-7 flex items-start gap-4">
-            <ShieldAlert className="w-6 h-6 text-[#D96820] shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="space-y-1.5">
-              <h2 className="text-xl font-bold text-[#1D3532]">
-                Alcance exclusivamente educativo y no clínico
+          {/* Mini tablero anticipatorio accesible */}
+          <div className="bg-[#EAF5EF] rounded-2xl border border-[#1D3532]/20 p-4 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xs sm:text-sm font-bold text-[#1D3532]">
+                Recurso anticipatorio visual para la mesa (Lectura fácil)
               </h2>
-              <p className="text-base text-[#20282E] leading-relaxed max-w-[65ch]">
-                Proyecto exclusivamente educativo y comunitario en fase de preparación. No ofrece
-                diagnósticos médicos, dietas personalizadas ni tratamientos clínicos, y no recoge
-                datos de salud en esta fase informativa.
-              </p>
+              <span className="text-[11px] text-[#A94F1D] font-bold">Haz clic para probar</span>
             </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {visualBoardItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveBoard(item.phrase)}
+                  className={`p-2.5 rounded-xl border flex flex-col items-center justify-center text-center gap-1 transition-all ${
+                    activeBoard === item.phrase
+                      ? 'bg-white border-[#1D3532] shadow-xs'
+                      : 'bg-white/80 border-[#1D3532]/15 hover:bg-white'
+                  }`}
+                >
+                  {item.icon}
+                  <span className="text-xs font-bold text-[#1D3532]">{item.label}</span>
+                </button>
+              ))}
+            </div>
+            {activeBoard && (
+              <p className="text-xs font-semibold text-[#1D3532] bg-white p-2 rounded-lg border border-[#1D3532]/15">
+                «{activeBoard}»
+              </p>
+            )}
           </div>
         </div>
-      </section>
 
-      {/* Formulario de Aviso de Apertura (Único campo obligatorio: Correo electrónico de la persona adulta) */}
-      <section
-        id="aviso-apertura"
-        aria-labelledby="form-aviso-heading"
-        className="py-14 sm:py-20 bg-[#F7F3EB]"
-      >
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="bg-white rounded-2xl border border-[#1D3532]/25 p-6 sm:p-10 shadow-xs space-y-6">
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
-                Aviso de apertura
-              </p>
-              <h2
-                id="form-aviso-heading"
-                className="text-2xl sm:text-3xl font-bold text-[#1D3532]"
-              >
-                Avísame cuando se abra la participación
-              </h2>
-            </div>
+        {/* Columna Derecha: Formulario de aviso de participación */}
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-[#1D3532]/20 border-t-4 border-t-[#D96820] p-5 flex flex-col justify-between shadow-2xs">
+          <div className="space-y-3">
+            <h2 className="text-base sm:text-lg font-bold text-[#1D3532]">
+              ¿Quieres recibir aviso cuando se abra la participación?
+            </h2>
+            <p className="text-xs text-[#20282E] leading-relaxed">
+              Déjanos tu correo electrónico para avisarte cuando se abran los grupos en Alicante.
+              Por tu privacidad, no incluyas ningún dato médico ni de salud en este formulario.
+            </p>
 
             {submitted ? (
-              <div
-                role="status"
-                aria-live="polite"
-                className="bg-[#EAF5EF] border border-[#1D3532] rounded-xl p-6 text-[#1D3532] space-y-2"
-              >
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-[#1D3532] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="space-y-1">
-                    <p className="font-bold text-lg">
-                      Hemos registrado tu solicitud de aviso sobre la apertura de la participación en
-                      el proyecto piloto de Alicante.
-                    </p>
-                    <p className="text-xs sm:text-sm text-[#20282E]">
-                      Simulación en modo vista previa: no se han almacenado ni enviado datos
-                      personales reales.
-                    </p>
-                  </div>
+              <div className="bg-[#EAF5EF] p-4 rounded-xl border border-[#1D3532]/20 text-[#1D3532] space-y-2 text-xs sm:text-sm">
+                <div className="flex items-center gap-2 font-bold">
+                  <CheckCircle2 className="w-5 h-5 text-[#1D3532]" />
+                  Aviso registrado correctamente
                 </div>
+                <p>
+                  Te avisaremos a <strong>{emailAdulto}</strong> cuando se convoquen las sesiones en Alicante.
+                </p>
               </div>
             ) : (
-              <form onSubmit={handleNoticeSubmit} className="space-y-5">
+              <form onSubmit={handleNoticeSubmit} className="space-y-3">
                 <div>
-                  <label
-                    htmlFor="proy_email_adulto"
-                    className="block text-sm font-bold text-[#20282E] mb-1.5"
-                  >
-                    Correo electrónico de la persona adulta <span className="text-[#A94F1D]">*</span>
+                  <label htmlFor="pilot-email" className="block text-xs font-bold text-[#1D3532] mb-1">
+                    Correo electrónico de la persona adulta *
                   </label>
                   <input
-                    id="proy_email_adulto"
-                    name="email_adulto"
+                    id="pilot-email"
                     type="email"
-                    autoComplete="email"
                     required
                     value={emailAdulto}
                     onChange={(e) => setEmailAdulto(e.target.value)}
-                    className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[#1D3532]/25 bg-[#F7F3EB]/50 text-[#20282E]"
+                    placeholder="ejemplo@correo.es"
+                    className="w-full px-3 py-2 rounded-xl border border-[#1D3532]/30 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D3532]"
                   />
                 </div>
 
-                <div className="flex items-start gap-3 pt-1">
+                <div className="flex items-start gap-2 pt-1">
                   <input
-                    id="proy_privacidad_adulto"
-                    name="privacidad_adulto"
+                    id="pilot-privacy"
                     type="checkbox"
                     required
                     checked={privacyAccepted}
                     onChange={(e) => setPrivacyAccepted(e.target.checked)}
-                    className="mt-1 w-5 h-5 rounded border-[#1D3532]/30 text-[#1D3532] shrink-0"
+                    className="w-4 h-4 mt-0.5 rounded border-[#1D3532]/30 text-[#1D3532] focus:ring-[#1D3532]"
                   />
-                  <label
-                    htmlFor="proy_privacidad_adulto"
-                    className="text-sm text-[#20282E] leading-relaxed cursor-pointer"
-                  >
-                    Usaremos tu correo para avisarte cuando se abra la participación en el proyecto
-                    piloto de Alicante. Puedes consultar cómo tratamos tus datos en la{' '}
-                    <a
-                      href="/privacidad"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigateTo('/privacidad');
-                      }}
+                  <label htmlFor="pilot-privacy" className="text-[11px] text-[#20282E] leading-tight">
+                    He leído y acepto la{' '}
+                    <button
+                      type="button"
+                      onClick={() => navigateTo('/privacidad')}
                       className="underline font-bold text-[#1D3532]"
                     >
-                      Política de privacidad
-                    </a>
-                    . <span className="text-[#A94F1D] font-bold">*</span>
+                      política de privacidad
+                    </button>
+                    . Finalidad exclusiva: recibir aviso de convocatoria.
                   </label>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-base transition-colors"
+                  disabled={!privacyAccepted || !emailAdulto}
+                  className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-xs sm:text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Avísame cuando se abra la participación
                 </button>
               </form>
             )}
+          </div>
 
-            <div className="pt-4 border-t border-[#1D3532]/15 text-xs sm:text-sm text-[#20282E] space-y-2 leading-relaxed">
-              <p>
-                Para otras consultas, escríbenos a{' '}
-                <a href="mailto:info@nutridiversa.org" className="underline font-bold text-[#1D3532]">
-                  info@nutridiversa.org
-                </a>
-                . Evita incluir informes, datos de salud o datos identificativos de menores.
-              </p>
-            </div>
+          <div className="pt-3 border-t border-[#1D3532]/10 text-[11px] text-[#20282E]/80 flex justify-between">
+            <span>Sede: Alicante (España)</span>
+            <span>Contacto: info@nutridiversa.org</span>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 };

@@ -31,14 +31,13 @@ export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Orden exacto de la Auditoría portada 22/11/2026:
-  // Inicio, Qué hacemos, Biblioteca (#biblioteca), Proyecto piloto, Participa, Conócenos y Contacto.
+  // Cada elemento del menú apunta ahora a una página estática independiente:
   const navItems: { label: string; href: string; matchRoute?: string }[] = [
     { label: 'Inicio', href: '/', matchRoute: '/' },
-    { label: 'Qué hacemos', href: '/#que-hacemos', matchRoute: '/que-hacemos' },
-    { label: 'Biblioteca', href: '/#biblioteca', matchRoute: '/biblioteca' },
+    { label: 'Qué hacemos', href: '/que-hacemos', matchRoute: '/que-hacemos' },
+    { label: 'Biblioteca', href: '/biblioteca', matchRoute: '/biblioteca' },
     { label: 'Proyecto piloto', href: '/proyecto', matchRoute: '/proyecto' },
-    { label: 'Participa', href: '/#participa', matchRoute: '/participa' },
+    { label: 'Participa', href: '/participa', matchRoute: '/participa' },
     { label: 'Conócenos', href: '/conocenos', matchRoute: '/conocenos' },
     { label: 'Contacto', href: '/contacto', matchRoute: '/contacto' },
   ];
@@ -66,19 +65,6 @@ export const Header: React.FC = () => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-
-    // Si estamos ya en la portada y el enlace tiene un ancla (#...), desplazamiento suave sin recargar
-    if (activeRoute === '/' && href.startsWith('/#')) {
-      const targetId = href.slice(2);
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        try {
-          window.history.pushState({}, '', href);
-        } catch {}
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-    }
     navigateTo(href);
   };
 

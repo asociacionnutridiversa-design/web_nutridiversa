@@ -1,234 +1,114 @@
 import React, { useState } from 'react';
-import {
-  BookOpen,
-  Clock,
-  Calendar,
-  ChevronDown,
-  ChevronUp,
-  Info,
-  Volume2,
-  Sparkles,
-} from 'lucide-react';
-import { useAccessibility } from '../../context/AccessibilityContext';
-import { PUBLISHED_GUIDES, UPCOMING_GUIDES } from '../../data/associationData';
-import { GuideArticle } from '../../types';
-import { BibliotecaSection } from '../BibliotecaSection';
+import { BookOpen, ExternalLink, ShieldAlert, Sparkles, Filter } from 'lucide-react';
+import { LIBRARY_CATEGORIES, LIBRARY_RESOURCES } from '../../data/associationData';
 
 export const GuiasView: React.FC = () => {
-  const { easyReading, speakText } = useAccessibility();
-  const [expandedId, setExpandedId] = useState<string | null>(PUBLISHED_GUIDES[0]?.id || null);
+  const [selectedCategory, setSelectedCategory] = useState<string>('todas');
 
-  const toggleArticle = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id));
-  };
-
-  const handleReadArticle = (article: GuideArticle) => {
-    const bodyText = article.sections
-      .map((s) => `${s.heading}. ${s.paragraphs.join(' ')}`)
-      .join(' ');
-    speakText(`${article.title}. ${article.excerpt}. ${bodyText}`, article.title);
-  };
+  const filteredResources =
+    selectedCategory === 'todas'
+      ? LIBRARY_RESOURCES
+      : LIBRARY_RESOURCES.filter((r) => r.category === selectedCategory);
 
   return (
-    <div className="w-full bg-[#F7F3EB]">
-      {easyReading && (
-        <section
-          aria-label="Resumen sencillo de la Biblioteca NutriDiversa"
-          className="bg-[#EAF5EF] border-b border-[#1D3532]/20 py-5 px-4 sm:px-6 lg:px-8"
-        >
-          <div className="max-w-7xl mx-auto flex items-start gap-3">
-            <Info className="w-6 h-6 text-[#1D3532] shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="space-y-1 text-[#20282E]">
-              <p className="font-bold text-base text-[#1D3532]">
-                Resumen sencillo de esta página:
-              </p>
-              <p className="text-base leading-relaxed max-w-[65ch]">
-                Aquí puedes consultar la Biblioteca NutriDiversa con 10 recursos oficiales
-                revisados el 22 de noviembre de 2026 y clasificados en 6 categorías, además de
-                nuestras guías divulgativas sobre alimentación inclusiva.
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Biblioteca NutriDiversa completa (6 categorías y 10 fichas verificadas) */}
-      <BibliotecaSection />
-
-      {/* Fichas divulgativas propias de NutriDiversa */}
-      <section
-        aria-labelledby="fichas-publicadas-heading"
-        className="py-12 sm:py-16 bg-white border-b border-[#1D3532]/15"
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="space-y-2">
-            <p className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
-              Divulgación propia de NutriDiversa
-            </p>
-            <h2
-              id="fichas-publicadas-heading"
-              className="text-2xl sm:text-3xl font-bold text-[#1D3532]"
-            >
-              Artículos divulgativos de lectura clara
-            </h2>
-            <p className="text-base text-[#20282E]">
-              Selecciona cualquier ficha para desplegar su lectura completa, autoría institucional,
-              fuentes de referencia y aviso de alcance.
-            </p>
-          </div>
-
-          <div className="space-y-5">
-            {PUBLISHED_GUIDES.map((article, idx) => {
-              const isExpanded = expandedId === article.id;
-              return (
-                <article
-                  key={article.id}
-                  className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/20 overflow-hidden shadow-2xs"
-                >
-                  <div className="p-6 sm:p-8 space-y-4">
-                    <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#20282E]">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full font-bold bg-[#EAF5EF] text-[#1D3532]">
-                        Guía {idx + 1} · {article.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="w-4 h-4 text-[#1D3532]" aria-hidden="true" />
-                        <span>{article.date}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Clock className="w-4 h-4 text-[#1D3532]" aria-hidden="true" />
-                        <span>{article.readTime}</span>
-                      </span>
-                      <span className="font-bold text-[#1D3532]">
-                        Autoría: {article.author}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#1D3532] leading-snug">
-                      {article.title}
-                    </h3>
-
-                    <p className="text-base text-[#20282E] leading-relaxed max-w-[65ch]">
-                      {article.excerpt}
-                    </p>
-
-                    {easyReading && (
-                      <div className="bg-[#EAF5EF] rounded-xl p-4 text-sm sm:text-base text-[#1D3532]">
-                        <strong>Resumen sencillo: </strong>
-                        {article.simpleSummary}
-                      </div>
-                    )}
-
-                    <div className="pt-2 flex flex-wrap items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => toggleArticle(article.id)}
-                        aria-expanded={isExpanded}
-                        aria-controls={`article-content-${article.id}`}
-                        className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-sm sm:text-base transition-colors"
-                      >
-                        <BookOpen className="w-4 h-4" aria-hidden="true" />
-                        <span>{isExpanded ? 'Ocultar lectura completa' : 'Leer guía completa'}</span>
-                        {isExpanded ? (
-                          <ChevronUp className="w-4 h-4" aria-hidden="true" />
-                        ) : (
-                          <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                        )}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleReadArticle(article)}
-                        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-[#1D3532]/25 bg-white hover:bg-[#EAF5EF] text-[#20282E] font-bold text-sm transition-colors"
-                      >
-                        <Volume2 className="w-4 h-4 text-[#1D3532]" aria-hidden="true" />
-                        <span>Escuchar guía</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {isExpanded && (
-                    <div
-                      id={`article-content-${article.id}`}
-                      className="border-t border-[#1D3532]/15 bg-white p-6 sm:p-8 space-y-6"
-                    >
-                      {article.sections.map((section, sIdx) => (
-                        <div key={sIdx} className="space-y-3 max-w-[65ch]">
-                          <h4 className="text-lg sm:text-xl font-bold text-[#1D3532]">
-                            {section.heading}
-                          </h4>
-                          {section.paragraphs.map((p, pIdx) => (
-                            <p
-                              key={pIdx}
-                              className="text-base text-[#20282E] leading-[1.65]"
-                            >
-                              {p}
-                            </p>
-                          ))}
-                        </div>
-                      ))}
-
-                      <div className="pt-4 border-t border-[#1D3532]/15 grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <h5 className="text-sm font-bold uppercase tracking-wider text-[#1D3532]">
-                            Fuentes científicas de referencia
-                          </h5>
-                          <ul className="list-disc list-inside text-sm text-[#20282E] space-y-1">
-                            {article.sources.map((src, i) => (
-                              <li key={i}>{src}</li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="bg-[#F7F3EB] rounded-xl p-4 border border-[#1D3532]/15 text-sm text-[#20282E] space-y-1">
-                          <p className="font-bold text-[#1D3532]">Aviso de alcance:</p>
-                          <p>{article.limitsNote}</p>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
+    <div className="w-full h-full flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
+      {/* Cabecera y filtros compactos */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1D3532]/15 pb-4">
+        <div className="space-y-1.5 max-w-2xl">
+          <p className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
+            Biblioteca NutriDiversa
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1D3532] leading-tight">
+            Recursos y guías fiables de organismos oficiales
+          </h1>
+          <p className="text-xs sm:text-sm text-[#20282E] leading-relaxed">
+            10 recursos oficiales y rigurosos seleccionados para familias, personas cuidadoras y profesionales.
+          </p>
         </div>
-      </section>
 
-      {/* Próximos recursos en preparación */}
-      <section aria-labelledby="proximos-recursos-heading" className="py-12 sm:py-16 bg-[#F7F3EB]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="space-y-2">
-            <p className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
-              Cocreación con familias
-            </p>
-            <h2
-              id="proximos-recursos-heading"
-              className="text-2xl sm:text-3xl font-bold text-[#1D3532]"
+        {/* Pestañas de categorías con scroll horizontal suave solo si es necesario */}
+        <div className="flex items-center gap-1.5 overflow-x-auto py-1 max-w-full">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory('todas')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors ${
+              selectedCategory === 'todas'
+                ? 'bg-[#1D3532] text-white shadow-xs'
+                : 'bg-white border border-[#1D3532]/20 text-[#1D3532] hover:bg-[#EAF5EF]'
+            }`}
+          >
+            Todas ({LIBRARY_RESOURCES.length})
+          </button>
+          {LIBRARY_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors ${
+                selectedCategory === cat.id
+                  ? 'bg-[#1D3532] text-white shadow-xs'
+                  : 'bg-white border border-[#1D3532]/20 text-[#1D3532] hover:bg-[#EAF5EF]'
+              }`}
             >
-              Próximos materiales propios en preparación
-            </h2>
-          </div>
+              {cat.title}
+            </button>
+          ))}
+        </div>
+      </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {UPCOMING_GUIDES.map((item) => (
-              <div
-                key={item.id}
-                className="bg-white rounded-2xl border border-[#1D3532]/20 p-6 space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F7F3EB] text-[#A94F1D] border border-[#1D3532]/15">
-                    <Sparkles className="w-3.5 h-3.5 text-[#D96820]" aria-hidden="true" />
-                    <span>{item.statusTag}</span>
+      {/* Cuadrícula adaptable que contiene las fichas sin que desborde la pantalla */}
+      <div className="flex-grow overflow-y-auto pr-1 max-h-[56vh] sm:max-h-[60vh]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {filteredResources.map((res) => (
+            <div
+              key={res.id}
+              className="bg-white rounded-xl border border-[#1D3532]/20 p-4 space-y-2.5 flex flex-col justify-between shadow-2xs hover:border-[#D96820] transition-colors"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#A94F1D] truncate">
+                    {res.author}
                   </span>
-                  <h3 className="text-xl font-bold text-[#1D3532] leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-base text-[#20282E] leading-relaxed">{item.description}</p>
+                  <span className="text-[11px] text-[#20282E]/70 shrink-0 font-medium">{res.year}</span>
                 </div>
+                <h2 className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug line-clamp-2">
+                  {res.title}
+                </h2>
+                <p className="text-xs text-[#20282E] leading-relaxed line-clamp-2">
+                  {res.description}
+                </p>
               </div>
-            ))}
-          </div>
+
+              <div className="pt-1 flex items-center justify-between border-t border-[#1D3532]/10 text-xs">
+                <span className="text-[11px] font-medium text-[#1D3532] bg-[#EAF5EF] px-2 py-0.5 rounded-md">
+                  {res.scope}
+                </span>
+                <a
+                  href={res.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center font-bold text-[#A94F1D] hover:underline"
+                >
+                  Abrir <ExternalLink className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          ))}
         </div>
-      </section>
+      </div>
+
+      {/* Banner de rigor y aviso */}
+      <div className="bg-[#EAF5EF] rounded-xl border border-[#1D3532]/20 p-3 flex items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2">
+          <ShieldAlert className="w-4 h-4 text-[#D96820] shrink-0" aria-hidden="true" />
+          <p className="text-[#20282E]">
+            Material con fines divulgativos y formativos. No sustituye la valoración clínica individual.
+          </p>
+        </div>
+        <p className="font-bold text-[#1D3532] shrink-0 hidden sm:block">
+          Revisión técnica: 22/11/2026
+        </p>
+      </div>
     </div>
   );
 };

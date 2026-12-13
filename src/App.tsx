@@ -33,6 +33,7 @@ const MainAppContent: React.FC = () => {
       case '/proyecto':
         return <ProyectoView />;
       case '/participa':
+        return <TeEscuchaView />;
       case '/contacto':
         return <ContactoView />;
       case '/nutridiversa-te-escucha':
@@ -57,10 +58,10 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F3EB] text-[#20282E] transition-colors">
+    <div className="h-screen flex flex-col bg-[#F7F3EB] text-[#20282E] overflow-hidden">
       <Header />
 
-      <main id="main-content" className="flex-grow focus:outline-none" tabIndex={-1}>
+      <main id="main-content" className="flex-1 overflow-y-auto lg:overflow-hidden focus:outline-none flex flex-col" tabIndex={-1}>
         {renderView()}
       </main>
 
