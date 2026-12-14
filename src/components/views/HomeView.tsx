@@ -5,9 +5,6 @@ import {
   MapPin,
   HeartHandshake,
   ArrowRight,
-  BookOpen,
-  Users,
-  Compass,
 } from 'lucide-react';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { INSTITUTIONAL_DATA, TRUST_BAND_ITEMS } from '../../data/associationData';
@@ -29,74 +26,92 @@ export const HomeView: React.FC = () => {
 
   return (
     <div className="w-full h-full flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
-      {/* Sección principal Hero: dos columnas equilibradas */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center flex-grow">
-        {/* Columna Izquierda: Identidad y llamada a la acción */}
-        <div className="lg:col-span-6 space-y-4">
-          <p className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
-            Asociación de nutrición inclusiva y discapacidad
+      {/* 2. Distribución general en escritorio: Dos columnas */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center flex-grow">
+        {/* 3. Columna izquierda — Texto y botones */}
+        <div className="lg:col-span-6 space-y-5">
+          {/* Línea introductoria */}
+          <p className="uppercase tracking-[0.08em] text-xs sm:text-sm font-bold text-[#A94F1D]">
+            ASOCIACIÓN DE NUTRICIÓN INCLUSIVA Y DISCAPACIDAD
           </p>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-[2.6rem] font-bold text-[#1D3532] leading-tight">
+          {/* Título principal de la página */}
+          <h1 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-bold text-[#1D3532] leading-[1.18]">
             Alimentación y nutrición accesibles para personas con discapacidad y sus familias
           </h1>
 
+          {/* Párrafo de bienvenida */}
           <p className="text-sm sm:text-base text-[#20282E] leading-relaxed max-w-[58ch]">
-            Compartimos información fiable sobre alimentación y nutrición, recursos y
-            actividades educativas para personas con discapacidad, personas autistas, personas
-            con enfermedades raras o en situación de dependencia, sus familias y quienes las
-            acompañan.
+            Compartimos información y recursos sobre alimentación y nutrición para personas con
+            discapacidad, personas autistas, personas con enfermedades raras o en situación de
+            dependencia, sus familias y quienes las acompañan.
           </p>
 
-          {/* Accesos directos a las páginas del menú */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <a
-              href="/que-hacemos"
-              onClick={(e) => handleNav(e, '/que-hacemos')}
-              className="inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 rounded-xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-sm sm:text-base transition-colors shadow-sm"
-            >
-              Conocer NutriDiversa <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
-            </a>
-
-            <a
-              href="/proyecto"
-              onClick={(e) => handleNav(e, '/proyecto')}
-              className="inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 rounded-xl border-2 border-[#1D3532] bg-white text-[#1D3532] font-bold text-sm sm:text-base hover:bg-[#EAF5EF] transition-colors"
-            >
-              Proyecto piloto
-            </a>
-
+          {/* Dos botones juntos en escritorio */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
             <a
               href="/biblioteca"
               onClick={(e) => handleNav(e, '/biblioteca')}
-              className="inline-flex items-center justify-center min-h-[48px] px-4 py-2.5 rounded-xl text-[#A94F1D] font-bold text-sm sm:text-base hover:underline"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 rounded-xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-sm sm:text-base transition-colors shadow-sm text-center"
             >
-              <BookOpen className="w-4 h-4 mr-2" aria-hidden="true" /> Biblioteca
+              Ver la biblioteca
+            </a>
+
+            <a
+              href="/participa"
+              onClick={(e) => handleNav(e, '/participa')}
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 rounded-xl border-2 border-[#1D3532] bg-[#F7F3EB] hover:bg-[#EAF5EF] text-[#1D3532] font-bold text-sm sm:text-base transition-colors text-center"
+            >
+              Colabora
             </a>
           </div>
         </div>
 
-        {/* Columna Derecha: Imagen integrada con el esquema */}
-        <div className="lg:col-span-6 flex flex-col sm:flex-row items-center gap-4 justify-center">
-          <div className="w-full sm:w-1/2 rounded-2xl overflow-hidden border border-[#1D3532]/15 shadow-sm bg-white">
-            <img
-              src="/images/portada.webp"
-              alt="Una madre y su hijo interactúan de forma cercana en la mesa de una cocina luminosa, con fruta y alimentos frescos"
-              className="w-full h-48 sm:h-64 object-cover"
-            />
-          </div>
-          <div className="w-full sm:w-1/2 flex items-center justify-center">
+        {/* 4. Columna derecha — Esquema de círculos + 5. Tarjeta del primer proyecto piloto */}
+        <div className="lg:col-span-6 flex flex-col items-center justify-center space-y-4">
+          {/* Recuadro del esquema de círculos ampliado (elemento visual principal, ~540px en 1440px) */}
+          <div className="w-full max-w-[540px] flex items-center justify-center">
             <img
               src={INSTITUTIONAL_DATA.heroDiagramUrl}
-              alt="Esquema de la comunidad NutriDiversa: Personas con discapacidad, Familias, Personas cuidadoras y Entidades y profesionales"
-              className="w-full max-h-56 sm:max-h-64 object-contain mix-blend-multiply"
+              alt="Esquema de la comunidad NutriDiversa: Personas con discapacidad, Familias, Personas cuidadoras y Entidades y profesionales en torno al logotipo central de la Asociación de Nutrición en la Discapacidad"
+              className="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain mix-blend-multiply"
             />
           </div>
+
+          {/* 5. Tarjeta del primer proyecto piloto centrada debajo del esquema (~440px, fondo cálido claro, bordes redondeados) */}
+          <aside
+            aria-label="Primer proyecto piloto"
+            className="w-full max-w-[440px] bg-[#FFF9F3] rounded-2xl border border-[#D96820]/30 shadow-2xs p-4 sm:p-5 space-y-2.5 transition-colors hover:border-[#D96820]"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="uppercase tracking-[0.08em] text-[11px] font-bold text-[#A94F1D]">
+                PRIMER PROYECTO PILOTO
+              </span>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EAF5EF] text-[#1D3532] border border-[#1D3532]/20">
+                En preparación
+              </span>
+            </div>
+
+            <h2 className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
+              Alimentación y autismo en familias de menores y jóvenes de 6 a 17 años
+            </h2>
+
+            <div className="pt-1">
+              <a
+                href="/proyecto"
+                onClick={(e) => handleNav(e, '/proyecto')}
+                className="inline-flex items-center font-bold text-xs sm:text-sm text-[#A94F1D] hover:text-[#1D3532] transition-colors group"
+              >
+                <span>Conocer el proyecto</span>
+                <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+            </div>
+          </aside>
         </div>
       </div>
 
-      {/* Franja de Confianza inferior */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-[#1D3532]/15">
+      {/* 6. Parte inferior — Fichas institucionales (Naturaleza, Alcance, Ubicación, Enfoque) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[#1D3532]/15">
         {TRUST_BAND_ITEMS.map((item, idx) => (
           <div
             key={item.label}
