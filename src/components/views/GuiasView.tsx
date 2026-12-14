@@ -15,11 +15,17 @@ import { LIBRARY_CATEGORIES, LIBRARY_RESOURCES } from '../../data/associationDat
 export const GuiasView: React.FC = () => {
   const { navigateTo } = useAccessibility();
   const [selectedCategory, setSelectedCategory] = useState<string>('todas');
+  const [showTechnicalRef, setShowTechnicalRef] = useState<boolean>(false);
+
+  // Filtramos la ficha 6 para familias por defecto en vista previa; se activa si el evaluador desea ver la referencia técnica interna
+  const visibleResources = LIBRARY_RESOURCES.filter(
+    (r) => !r.isInternalTechnicalRef || showTechnicalRef
+  );
 
   const filteredResources =
     selectedCategory === 'todas'
-      ? LIBRARY_RESOURCES
-      : LIBRARY_RESOURCES.filter((r) => r.categoryId === selectedCategory);
+      ? visibleResources
+      : visibleResources.filter((r) => r.categoryId === selectedCategory);
 
   return (
     <div className="w-full h-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
@@ -38,36 +44,46 @@ export const GuiasView: React.FC = () => {
         </div>
 
         {/* 6 Categorías exactas navegables por teclado y móvil */}
-        <nav
-          aria-label="Filtro de categorías de la Biblioteca"
-          className="flex items-center gap-1.5 overflow-x-auto py-1 max-w-full"
-        >
-          <button
-            type="button"
-            onClick={() => setSelectedCategory('todas')}
-            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors focus:ring-2 focus:ring-[#1D3532] ${
-              selectedCategory === 'todas'
-                ? 'bg-[#1D3532] text-white shadow-xs'
-                : 'bg-white border border-[#1D3532]/20 text-[#1D3532] hover:bg-[#EAF5EF]'
-            }`}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <nav
+            aria-label="Filtro de categorías de la Biblioteca"
+            className="flex items-center gap-1.5 overflow-x-auto py-1 max-w-full"
           >
-            Todas ({LIBRARY_RESOURCES.length})
-          </button>
-          {LIBRARY_CATEGORIES.map((cat) => (
             <button
-              key={cat.id}
               type="button"
-              onClick={() => setSelectedCategory(cat.id)}
+              onClick={() => setSelectedCategory('todas')}
               className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors focus:ring-2 focus:ring-[#1D3532] ${
-                selectedCategory === cat.id
+                selectedCategory === 'todas'
                   ? 'bg-[#1D3532] text-white shadow-xs'
                   : 'bg-white border border-[#1D3532]/20 text-[#1D3532] hover:bg-[#EAF5EF]'
               }`}
             >
-              {cat.name}
+              Todas ({visibleResources.length})
             </button>
-          ))}
-        </nav>
+            {LIBRARY_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors focus:ring-2 focus:ring-[#1D3532] ${
+                  selectedCategory === cat.id
+                    ? 'bg-[#1D3532] text-white shadow-xs'
+                    : 'bg-white border border-[#1D3532]/20 text-[#1D3532] hover:bg-[#EAF5EF]'
+                }`}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setShowTechnicalRef((prev) => !prev)}
+            className="text-[11px] font-bold text-[#A94F1D] hover:underline px-2 py-1 rounded bg-[#F7F3EB] border border-[#1D3532]/15 shrink-0 self-end sm:self-auto"
+          >
+            {showTechnicalRef ? 'Ocultar registro técnico CEADAC' : 'Mostrar referencia técnica interna (CEADAC)'}
+          </button>
+        </div>
       </div>
 
       {/* Cuadrícula desplazable con las 10 fichas + tarjeta final */}

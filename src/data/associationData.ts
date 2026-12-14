@@ -313,7 +313,8 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     categoryId: 'autismo',
     categoryName: 'Autismo',
     title: 'El cuidado de mi salud',
-    targetAudience: 'Personas autistas mayores, sus familias y quienes las acompañan.',
+    targetAudience:
+      'La guía completa se dirige a personas autistas mayores y a quienes las acompañan. La adaptación en lectura fácil se dirige a personas autistas, sus familias y profesionales.',
     summary:
       'La guía trata hábitos cotidianos como la alimentación, la actividad física y la higiene.',
     whereToStart:
@@ -324,7 +325,7 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     links: [
       {
         label: 'Abrir «El cuidado de mi salud» en lectura fácil (PDF)',
-        url: 'https://www.cedd.net/es/documentacion/monografias/el-cuidado-de-mi-salud-guia-en-lectura-facil-para-personas-con-trastorno-del-espectro-del-autismo/584614/',
+        url: 'https://centroautismo.es/wp-content/uploads/2024/05/LF_ElCuidadoDeMiSalud_CentroAutismo.pdf',
         isPrimary: true,
       },
       {
@@ -335,7 +336,7 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     ],
     entity: 'Confederación Autismo España / Real Patronato sobre Discapacidad',
     metadata: 'Guía original 2019 · Adaptación 2024 · Revisión: 22/11/2026',
-    url: 'https://www.cedd.net/es/documentacion/monografias/el-cuidado-de-mi-salud-guia-en-lectura-facil-para-personas-con-trastorno-del-espectro-del-autismo/584614/',
+    url: 'https://centroautismo.es/wp-content/uploads/2024/05/LF_ElCuidadoDeMiSalud_CentroAutismo.pdf',
   },
   {
     id: 6,
@@ -348,20 +349,31 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     source: 'CEADAC–Imserso, 2017.',
     reviewDate: '22/11/2026',
     pendingValidation: true,
+    isInternalTechnicalRef: true, // Retirada del listado general para familias; se conserva como referencia técnica interna
     internalNote:
-      'En vista previa, marcada como pendiente de validación. Antes de volver a destacar la guía para familias, queda por contrastar la vigencia de las recomendaciones sobre texturas y líquidos.',
+      'Referencia técnica interna para validación de NutriDiversa. Retirada de la vista pública para familias por contener pautas clínicas sobre texturas y líquidos que requieren clasificación IDDSI y valoración previa de la deglución.',
     links: [
       {
-        label: 'Consultar la ficha de la guía de disfagia del CEADAC',
+        label: 'Ficha bibliográfica del CEADAC para el registro interno',
         url: 'https://ceadac.imserso.es/web/ceadac/informacion-documentacion/base-datos-ceadac/informacion-de-la-publicacion/-/asset_publisher/i2QqNX6zWINA/content/gu%C3%ADa-de-nutrici%C3%B3n-de-personas-con-disfagia-2017/20123',
         isPrimary: true,
       },
+      {
+        label: 'PDF de la guía del CEADAC para el registro interno',
+        url: 'https://ceadac.imserso.es',
+        isPrimary: false,
+      },
+      {
+        label: 'Referencia profesional sobre líquidos espesados y valoración de la deglución',
+        url: 'https://iddsi.org/framework-es/',
+        isPrimary: false,
+      },
     ],
     clinicalNotice:
-      'Pendiente de validación técnica sobre vigencia de texturas y líquidos. Consulte siempre con el equipo sanitario.',
+      'Referencia técnica reservada para validación interna. Pautas clínicas sujetas a valoración individualizada.',
     entity: 'CEADAC–Imserso, 2017',
-    metadata: 'Fuente: CEADAC–Imserso, 2017 · Pendiente de validación · Revisión: 22/11/2026',
-    url: 'https://ceadac.imserso.es/web/ceadac/informacion-documentacion/base-datos-ceadac/informacion-de-la-publicacion/-/asset_publisher/i2QqNX6zWINA/content/gu%C3%ADa-de-nutrici%C3%B3n-de-personas-con-disfagia-2017/20123',
+    metadata: 'Registro técnico interno · CEADAC–Imserso, 2017 · Pendiente de validación',
+    url: 'https://ceadac.imserso.es',
   },
   {
     id: 7,
@@ -371,14 +383,12 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     targetAudience: 'Personas con parálisis cerebral y sus familias.',
     summary:
       'La guía aborda la alimentación en casa y fuera de casa e incorpora la experiencia de personas con parálisis cerebral.',
-    whereToStart: 'En la página de ASPACE, abre el enlace a la versión en lectura fácil.',
+    whereToStart: 'Se puede abrir directamente la adaptación en lectura fácil.',
     source: 'Confederación ASPACE. Guía original de 2020, versión en lectura fácil de 2023.',
     reviewDate: '22/11/2026',
-    internalNote:
-      'Versión en lectura fácil como recurso principal. La guía de 2018 de Federación ASPACE Castellano Leonesa queda como enlace adicional.',
     links: [
       {
-        label: 'Consultar «Comer es más que alimentarse» en ASPACE (Lectura fácil)',
+        label: 'Abrir «Comer es más que alimentarse» (PDF en lectura fácil)',
         url: 'https://aspace.org/publicaciones/comer-es-mas-que-alimentarse',
         isPrimary: true,
       },
@@ -389,7 +399,7 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
       },
     ],
     entity: 'Confederación ASPACE',
-    metadata: 'Guía original 2020 · Lectura fácil 2023 · Revisión: 22/11/2026',
+    metadata: 'Guía original 2020 · Versión en lectura fácil 2023 · Revisión: 22/11/2026',
     url: 'https://aspace.org/publicaciones/comer-es-mas-que-alimentarse',
   },
   {

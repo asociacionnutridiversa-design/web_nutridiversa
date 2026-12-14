@@ -57,6 +57,7 @@ export interface LibraryResourceCard {
   reviewDate?: string; // Fecha de revisión
   internalNote?: string; // Para la persona responsable de la web
   pendingValidation?: boolean;
+  isInternalTechnicalRef?: boolean;
   clinicalNotice?: string;
   // Campos retrocompatibles opcionales:
   entity?: string;

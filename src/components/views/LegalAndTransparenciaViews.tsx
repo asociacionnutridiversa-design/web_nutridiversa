@@ -539,21 +539,21 @@ export const PrivacidadView: React.FC = () => {
 
             <div className="bg-[#FFFDF8] rounded-xl border border-[#E6E2D8] p-4 space-y-1">
               <h3 className="font-bold text-[#1D3532]">
-                a) Aviso de apertura del proyecto piloto de Alicante:
+                a) Aviso de apertura de la participación en el proyecto piloto de Alicante:
               </h3>
               <p>
                 <strong>Finalidad:</strong> Avisar por correo electrónico cuando se abra la
-                participación en la actividad de educación alimentaria en grupo (6 a 17 años) en
-                Alicante.
+                participación en el proyecto sobre alimentación y autismo en familias de menores y
+                jóvenes de 6 a 17 años en Alicante.
               </p>
               <p>
                 <strong>Datos tratados:</strong> Únicamente el correo electrónico de la persona
-                adulta.
+                adulta (sin campos libres, datos de salud ni datos de menores).
               </p>
               <p>
                 <strong>Base jurídica:</strong> Consentimiento expreso de la persona interesada
-                (art. 6.1.a RGPD), otorgado mediante la marcación activa de la casilla
-                correspondiente.
+                (art. 6.1.a RGPD), otorgado mediante la marcación de la casilla «Quiero recibir el
+                aviso de apertura».
               </p>
             </div>
 
