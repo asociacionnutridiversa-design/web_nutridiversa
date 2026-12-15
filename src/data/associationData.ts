@@ -389,7 +389,7 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     links: [
       {
         label: 'Abrir Comer es más que alimentarse (PDF en lectura fácil)',
-        url: 'https://aspace.org/publicaciones/comer-es-mas-que-alimentarse',
+        url: 'https://aspace.org/assets/uploads/publicaciones/a8bd3-_gui-a-aspace_comer-es-ma-s-que-alimentarse_final.pdf',
         isPrimary: true,
       },
       {
@@ -400,7 +400,7 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     ],
     entity: 'Confederación ASPACE',
     metadata: 'Guía original 2020 · Versión en lectura fácil 2023 · Última revisión editorial: 22/11/2026',
-    url: 'https://aspace.org/publicaciones/comer-es-mas-que-alimentarse',
+    url: 'https://aspace.org/assets/uploads/publicaciones/a8bd3-_gui-a-aspace_comer-es-ma-s-que-alimentarse_final.pdf',
   },
   {
     id: 8,
@@ -439,13 +439,13 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     links: [
       {
         label: 'Buscar una enfermedad rara en Orphanet',
-        url: 'https://www.orpha.net/es/disease',
+        url: 'https://www.orpha.net/es/disease/list',
         isPrimary: true,
       },
     ],
     entity: 'Orphanet (Consorcio Europeo de Enfermedades Raras)',
     metadata: 'Base de datos en línea · Última revisión editorial: 22/11/2026',
-    url: 'https://www.orpha.net/es/disease',
+    url: 'https://www.orpha.net/es/disease/list',
   },
   {
     id: 10,
@@ -467,7 +467,7 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
       },
       {
         label: 'Consultar Educar en red en el Ministerio de Educación',
-        url: 'https://sede.educacion.gob.es/publiventa/educar-en-red-recursos-para-la-inclusion-del-alumnado-con-enfermedades-raras/educacion-especial-atencion-a-la-diversidad/26779',
+        url: 'https://www.educacionfpydeportes.gob.es/mc/sgctie/comunicacion/noticias/2023/abril2023/guia-enfermedades-raras.html',
         isPrimary: false,
       },
     ],
