@@ -203,10 +203,10 @@ export const BibliotecaSection: React.FC = () => {
             <div className="pt-4 border-t border-[#EAF5EF]">
               <button
                 type="button"
-                onClick={() => navigateTo('/participa')}
+                onClick={() => navigateTo('/nutridiversa-te-escucha')}
                 className="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-base transition-colors shadow-xs"
               >
-                <span>Responder a tres preguntas</span>
+                <span>Responder a tres preguntas sobre alimentación</span>
                 <ArrowRight className="w-5 h-5 ml-2" aria-hidden="true" />
               </button>
             </div>

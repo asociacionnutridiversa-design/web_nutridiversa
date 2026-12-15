@@ -234,7 +234,7 @@ export const QueHacemosView: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => navigateTo('/participa')}
+            onClick={() => navigateTo('/nutridiversa-te-escucha')}
             className="font-bold text-[#1D3532] hover:underline focus:outline-none focus:ring-1 focus:ring-[#1D3532] rounded"
           >
             NutriDiversa te escucha →

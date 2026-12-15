@@ -97,7 +97,6 @@ export const ProyectoView: React.FC = () => {
 
   return (
     <div className="w-full h-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
-      {/* 1. Encabezado y presentación */}
       <div className="border-b border-[#1D3532]/15 pb-3 space-y-2">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
@@ -113,31 +112,28 @@ export const ProyectoView: React.FC = () => {
         </h1>
 
         <p className="text-sm sm:text-base text-[#20282E] leading-relaxed max-w-4xl">
-          Estamos preparando en Alicante un proyecto para conocer qué dificultades relacionadas con
-          la alimentación encuentran las familias y personas cuidadoras de niños, niñas y adolescentes
-          autistas de 6 a 17 años. A partir de sus respuestas, prepararemos materiales y una
-          actividad informativa en grupo.
+          Estamos preparando en Alicante un proyecto para conocer qué dificultades relacionadas con la alimentación encuentran las familias y personas cuidadoras de niños, niñas y adolescentes autistas de 6 a 17 años. A partir de sus respuestas, prepararemos materiales y una actividad informativa en grupo.
         </p>
       </div>
 
       {/* Contenedor con scroll interno para que la pantalla encaje sin desbordar el viewport global */}
       <div className="flex-grow overflow-y-auto pr-1 space-y-4 max-h-[60vh] sm:max-h-[64vh]">
-        {/* 2. Cómo funcionará el proyecto: 4 fases (1 fila en escritorio, apiladas en móvil) */}
-        <section aria-labelledby="fases-heading" className="space-y-2.5">
-          <h2 id="fases-heading" className="text-sm font-bold uppercase tracking-wider text-[#A94F1D]">
+        {/* 2. Cómo funcionará el proyecto */}
+        <section aria-labelledby="fases-heading" className="space-y-3">
+          <h2 id="fases-heading" className="text-base sm:text-lg font-bold text-[#1D3532]">
             Cómo funcionará el proyecto
           </h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-3.5 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 items-stretch">
             {projectPhases.map((phase) => (
               <div
                 key={phase.step}
-                className="bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 flex flex-col justify-start space-y-2.5 shadow-2xs hover:border-[#D96820] transition-colors"
+                className="bg-white rounded-2xl border border-[#1D3532]/20 p-5 flex flex-col justify-start space-y-3 shadow-2xs hover:border-[#1D3532] transition-colors"
               >
-                <h3 className="text-lg lg:text-[22px] font-bold text-[#1D3532] leading-snug">
+                <h3 className="text-xl lg:text-[24px] font-bold text-[#1D3532] leading-snug">
                   {phase.step}
                 </h3>
-                <p className="text-xs sm:text-[15px] lg:text-[15px] text-[#20282E] leading-relaxed">
+                <p className="text-sm sm:text-base lg:text-[16px] text-[#20282E] leading-relaxed">
                   {phase.desc}
                 </p>
               </div>
@@ -219,7 +215,7 @@ export const ProyectoView: React.FC = () => {
                       htmlFor="pilot-adult-email"
                       className="block text-xs font-bold text-[#1D3532] mb-1"
                     >
-                      Correo electrónico de la persona adulta *
+                      Correo electrónico *
                     </label>
                     <input
                       id="pilot-adult-email"
@@ -231,7 +227,7 @@ export const ProyectoView: React.FC = () => {
                         if (emailError) setEmailError(null);
                       }}
                       placeholder="ejemplo@correo.es"
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#1D3532]/30 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D3532] bg-white"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#1D3532]/30 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D3532] bg-white"
                     />
                   </div>
 
@@ -275,22 +271,21 @@ export const ProyectoView: React.FC = () => {
           )}
         </section>
 
-        {/* 4. Recurso visual para la mesa (fondo verde suave, 4 tarjetas amplias) */}
+        {/* 4. Recurso visual para la mesa */}
         <section
           aria-labelledby="recurso-visual-heading"
-          className="bg-[#EAF5EF] rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 space-y-3"
+          className="bg-[#E5EEE4] rounded-2xl border border-[#1D3532]/20 p-5 sm:p-6 space-y-4"
         >
-          <div className="space-y-1">
-            <h2 id="recurso-visual-heading" className="text-sm sm:text-base font-bold text-[#1D3532]">
+          <div className="space-y-1.5">
+            <h2 id="recurso-visual-heading" className="text-lg sm:text-xl font-bold text-[#1D3532]">
               Recurso visual para la mesa
             </h2>
-            <p className="text-xs sm:text-sm text-[#20282E]">
-              Un ejemplo para expresar lo que necesitas durante la comida. Elige una tarjeta para leer
-              su mensaje.
+            <p className="text-sm sm:text-base text-[#20282E]">
+              Un ejemplo para expresar lo que necesitas durante la comida. Elige una tarjeta para leer su mensaje.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             {visualCards.map((card) => {
               const isSelected = activeBoardMsg === card.message;
               return (
@@ -298,36 +293,40 @@ export const ProyectoView: React.FC = () => {
                   key={card.id}
                   type="button"
                   onClick={() => setActiveBoardMsg(card.message)}
-                  className={`p-4 rounded-xl border flex flex-col items-center justify-center text-center gap-2 transition-all min-h-[110px] focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+                  className={`p-5 rounded-2xl border flex flex-col items-center justify-center text-center gap-2.5 transition-all min-h-[120px] focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
                     isSelected
-                      ? 'bg-white border-[#1D3532] shadow-sm ring-2 ring-[#1D3532]/20'
-                      : 'bg-white/85 border-[#1D3532]/15 hover:bg-white'
+                      ? 'bg-white border-[#1D3532] shadow-sm ring-2 ring-[#1D3532]/30'
+                      : 'bg-white/90 border-[#1D3532]/20 hover:bg-white'
                   }`}
                 >
                   {card.icon}
-                  <span className="text-xs sm:text-sm font-bold text-[#1D3532]">{card.label}</span>
+                  <span className="text-sm sm:text-base font-bold text-[#1D3532]">{card.label}</span>
                 </button>
               );
             })}
           </div>
 
           {activeBoardMsg && (
-            <div className="bg-white p-3 rounded-xl border border-[#1D3532]/20 text-xs sm:text-sm text-[#1D3532] font-semibold">
+            <div className="bg-white p-3.5 rounded-xl border border-[#1D3532]/20 text-sm text-[#1D3532] font-semibold">
               Mensaje seleccionado: «{activeBoardMsg}»
             </div>
           )}
         </section>
       </div>
 
-      {/* 5. Alcance del proyecto (antes del pie de página) */}
-      <div className="bg-[#FFFDF9] rounded-xl border border-[#1D3532]/15 p-3 flex items-start gap-2.5 text-xs text-[#20282E] shrink-0">
-        <ShieldAlert className="w-4 h-4 text-[#D96820] shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="leading-relaxed">
-          <strong className="text-[#1D3532]">Alcance del proyecto:</strong> Compartimos información
-          general sobre alimentación. Las consultas sobre dietas, diagnósticos o tratamientos
-          individuales corresponden al equipo sanitario que conoce el caso.
-        </p>
-      </div>
+      {/* 5. Alcance del proyecto */}
+      <section
+        aria-label="Alcance del proyecto"
+        className="bg-[#FFFDF9] rounded-xl border border-[#1D3532]/15 p-3.5 flex items-start gap-3 text-xs sm:text-sm text-[#20282E] shrink-0"
+      >
+        <ShieldAlert className="w-5 h-5 text-[#A94F1D] shrink-0 mt-0.5" aria-hidden="true" />
+        <div>
+          <h2 className="font-bold text-[#1D3532] text-xs sm:text-sm mb-0.5">Alcance del proyecto</h2>
+          <p className="leading-relaxed">
+            Compartimos información general sobre alimentación. Las consultas sobre dietas, diagnósticos o tratamientos individuales corresponden al equipo sanitario que conoce el caso.
+          </p>
+        </div>
+      </section>
     </div>
   );
 };

@@ -199,51 +199,35 @@ export const TransparenciaView: React.FC = () => {
                     </p>
 
                     <div className="pt-2 flex flex-wrap items-center gap-3">
-                      {isDossierPdf ? (
-                        <a
-                          href={doc.downloadUrl}
-                          download={doc.fileName}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-sm sm:text-base transition-colors"
-                        >
-                          <FileText className="w-4 h-4" aria-hidden="true" />
-                          <span>Abrir / Descargar {doc.fileName} (16 páginas)</span>
-                          <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedDoc((prev) => (prev === doc.id ? null : doc.id))
-                            }
-                            aria-expanded={isExpanded}
-                            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1D3532] hover:bg-[#176B50] text-white font-bold text-sm sm:text-base transition-colors"
-                          >
-                            <FileText className="w-4 h-4" aria-hidden="true" />
-                            <span>
-                              {isExpanded
-                                ? 'Ocultar ficha informativa del documento'
-                                : 'Consultar extracto informativo verificable'}
-                            </span>
-                            {isExpanded ? (
-                              <ChevronUp className="w-4 h-4" aria-hidden="true" />
-                            ) : (
-                              <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                            )}
-                          </button>
-                          <a
-                            href={`mailto:info@nutridiversa.org?subject=Solicitud%20de%20copia%20documental%20-%20${encodeURIComponent(
-                              doc.fileName
-                            )}`}
-                            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-[#E6E2D8] bg-[#FFFDF8] hover:bg-[#F7F3EB] text-[#20282E] font-medium text-sm transition-colors"
-                          >
-                            <Mail className="w-4 h-4 text-[#1D3532]" aria-hidden="true" />
-                            <span>Solicitar copia en PDF por correo</span>
-                          </a>
-                        </>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedDoc((prev) => (prev === doc.id ? null : doc.id))
+                        }
+                        aria-expanded={isExpanded}
+                        className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1D3532] hover:bg-[#176B50] text-white font-bold text-sm sm:text-base transition-colors"
+                      >
+                        <FileText className="w-4 h-4" aria-hidden="true" />
+                        <span>
+                          {isExpanded
+                            ? 'Ocultar ficha informativa del documento'
+                            : 'Consultar extracto informativo verificable'}
+                        </span>
+                        {isExpanded ? (
+                          <ChevronUp className="w-4 h-4" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                        )}
+                      </button>
+                      <a
+                        href={`mailto:info@nutridiversa.org?subject=Solicitud%20de%20copia%20documental%20-%20${encodeURIComponent(
+                          doc.fileName
+                        )}`}
+                        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-[#E6E2D8] bg-[#FFFDF8] hover:bg-[#F7F3EB] text-[#20282E] font-medium text-sm transition-colors"
+                      >
+                        <Mail className="w-4 h-4 text-[#1D3532]" aria-hidden="true" />
+                        <span>Solicitar copia en PDF por correo</span>
+                      </a>
                     </div>
 
                     {isExpanded && doc.id === 'doc-estatutos-oficiales' && (
@@ -539,21 +523,19 @@ export const PrivacidadView: React.FC = () => {
 
             <div className="bg-[#FFFDF8] rounded-xl border border-[#E6E2D8] p-4 space-y-1">
               <h3 className="font-bold text-[#1D3532]">
-                a) Aviso de apertura de la participación en el proyecto piloto de Alicante:
+                a) Aviso de apertura de la participación en el proyecto piloto:
               </h3>
               <p>
-                <strong>Finalidad:</strong> Avisar por correo electrónico cuando se abra la
-                participación en el proyecto sobre alimentación y autismo en familias de menores y
-                jóvenes de 6 a 17 años en Alicante.
+                <strong>Finalidad:</strong> Usar el correo electrónico exclusivamente para enviar el aviso de apertura de la participación en el proyecto piloto sobre alimentación y autismo en familias de menores y jóvenes de 6 a 17 años en Alicante. Este recorrido queda estrictamente diferenciado de la inscripción efectiva en las actividades y del envío de comunicaciones periódicas o boletines.
               </p>
               <p>
-                <strong>Datos tratados:</strong> Únicamente el correo electrónico de la persona
-                adulta (sin campos libres, datos de salud ni datos de menores).
+                <strong>Datos tratados:</strong> Únicamente el correo electrónico de la persona adulta que solicita el aviso. No se recogen nombres, municipios, comentarios, archivos adjuntos ni datos relativos a la salud o diagnósticos.
               </p>
               <p>
-                <strong>Base jurídica:</strong> Consentimiento expreso de la persona interesada
-                (art. 6.1.a RGPD), otorgado mediante la marcación de la casilla «Quiero recibir el
-                aviso de apertura».
+                <strong>Base jurídica:</strong> Consentimiento libre, específico e informado de la persona interesada (art. 6.1.a del RGPD), otorgado mediante la marcación de la casilla «Quiero recibir el aviso de apertura» (desmarcada por defecto).
+              </p>
+              <p className="text-xs text-[#4A5560] italic">
+                * Nota para validación de NutriDiversa: La confirmación técnica de destinatarios, encargados de tratamiento/servicios de envío, periodos exactos de conservación o ampliaciones de base legal para la posterior fase de inscripción quedan supeditadas a la validación de la Junta Directiva de la Asociación.
               </p>
             </div>
 

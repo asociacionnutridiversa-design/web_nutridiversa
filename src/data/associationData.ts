@@ -299,13 +299,13 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     reviewDate: '22/11/2026',
     links: [
       {
-        label: 'Leer «Mitos sobre alimentación y autismo»',
+        label: 'Leer Mitos sobre alimentación y autismo',
         url: 'https://autismo.org.es/actualidad/noticias/mitos-alimentacion-autismo/',
         isPrimary: true,
       },
     ],
     entity: 'Arancha Arroyo Chaves, Confederación Autismo España, 2023',
-    metadata: 'Fuente: Arancha Arroyo Chaves, Confederación Autismo España, 2023 · Revisión: 22/11/2026',
+    metadata: 'Fuente: Arancha Arroyo Chaves, Confederación Autismo España, 2023 · Última revisión editorial: 22/11/2026',
     url: 'https://autismo.org.es/actualidad/noticias/mitos-alimentacion-autismo/',
   },
   {
@@ -324,18 +324,18 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     reviewDate: '22/11/2026',
     links: [
       {
-        label: 'Abrir «El cuidado de mi salud» en lectura fácil (PDF)',
+        label: 'Abrir El cuidado de mi salud en lectura fácil (PDF)',
         url: 'https://centroautismo.es/wp-content/uploads/2024/05/LF_ElCuidadoDeMiSalud_CentroAutismo.pdf',
         isPrimary: true,
       },
       {
-        label: 'Abrir la guía completa «El cuidado de mi salud» (PDF)',
+        label: 'Abrir la guía completa El cuidado de mi salud (PDF)',
         url: 'https://autismo.org.es/wp-content/uploads/2022/05/guia_el_cuidado_de_mi_salud_a5_web.pdf',
         isPrimary: false,
       },
     ],
     entity: 'Confederación Autismo España / Real Patronato sobre Discapacidad',
-    metadata: 'Guía original 2019 · Adaptación 2024 · Revisión: 22/11/2026',
+    metadata: 'Guía original 2019 · Adaptación 2024 · Última revisión editorial: 22/11/2026',
     url: 'https://centroautismo.es/wp-content/uploads/2024/05/LF_ElCuidadoDeMiSalud_CentroAutismo.pdf',
   },
   {
@@ -388,7 +388,7 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     reviewDate: '22/11/2026',
     links: [
       {
-        label: 'Abrir «Comer es más que alimentarse» (PDF en lectura fácil)',
+        label: 'Abrir Comer es más que alimentarse (PDF en lectura fácil)',
         url: 'https://aspace.org/publicaciones/comer-es-mas-que-alimentarse',
         isPrimary: true,
       },
@@ -399,7 +399,7 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
       },
     ],
     entity: 'Confederación ASPACE',
-    metadata: 'Guía original 2020 · Versión en lectura fácil 2023 · Revisión: 22/11/2026',
+    metadata: 'Guía original 2020 · Versión en lectura fácil 2023 · Última revisión editorial: 22/11/2026',
     url: 'https://aspace.org/publicaciones/comer-es-mas-que-alimentarse',
   },
   {
@@ -433,19 +433,19 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     title: 'Buscador de enfermedades raras de Orphanet',
     targetAudience: 'Personas con enfermedades raras, familias y profesionales.',
     summary: 'Orphanet permite buscar una enfermedad por su nombre y consultar la información disponible.',
-    whereToStart: 'Escribe en el buscador el nombre de la enfermedad que quieres consultar.',
+    whereToStart: 'Escribe el nombre de la enfermedad y elige una de las sugerencias.',
     source: 'Orphanet. Base de datos en línea.',
     reviewDate: '22/11/2026',
     links: [
       {
         label: 'Buscar una enfermedad rara en Orphanet',
-        url: 'https://www.orpha.net/es/disease/list',
+        url: 'https://www.orpha.net/es/disease',
         isPrimary: true,
       },
     ],
     entity: 'Orphanet (Consorcio Europeo de Enfermedades Raras)',
-    metadata: 'Base de datos en línea · Revisión: 22/11/2026',
-    url: 'https://www.orpha.net/es/disease/list',
+    metadata: 'Base de datos en línea · Última revisión editorial: 22/11/2026',
+    url: 'https://www.orpha.net/es/disease',
   },
   {
     id: 10,
@@ -461,18 +461,18 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     reviewDate: '22/11/2026',
     links: [
       {
-        label: 'Abrir «Enfermedades raras en la escuela» (PDF)',
+        label: 'Abrir Enfermedades raras en la escuela (PDF)',
         url: 'https://creenfermedadesraras.imserso.es/documents/20123/758170/enfermedadesrarasescuelacreer.pdf/e1d964d3-b23f-14f3-8afe-e120511ef7c4?t=1651603567047',
         isPrimary: true,
       },
       {
-        label: 'Consultar «Educar en red» (CREER y FEDER)',
-        url: 'https://enfermedades-raras.org/actualidad/noticias/educar-en-red-una-guia-para-la-inclusion-educativa-del-alumnado-con-enfermedades-raras',
+        label: 'Consultar Educar en red en el Ministerio de Educación',
+        url: 'https://sede.educacion.gob.es/publiventa/educar-en-red-recursos-para-la-inclusion-del-alumnado-con-enfermedades-raras/educacion-especial-atencion-a-la-diversidad/26779',
         isPrimary: false,
       },
     ],
-    entity: 'CREER–Imserso / FEDER',
-    metadata: 'CREER–Imserso, 2020 · «Educar en red», 2023 · Revisión: 22/11/2026',
+    entity: 'CREER–Imserso / FEDER / Ministerio de Educación',
+    metadata: 'CREER–Imserso, 2020 · «Educar en red», 2023 · Última revisión editorial: 22/11/2026',
     url: 'https://creenfermedadesraras.imserso.es/documents/20123/758170/enfermedadesrarasescuelacreer.pdf/e1d964d3-b23f-14f3-8afe-e120511ef7c4?t=1651603567047',
   },
 ];
@@ -759,19 +759,6 @@ export const OFFICIAL_DOCUMENTS: OfficialDocument[] = [
       'Copia informativa de la resolución administrativa de inscripción en el Registro Nacional de Asociaciones del Ministerio del Interior (Grupo 1, Sección 1, Número Nacional 632919) con datos personales sensibles disociados conforme al RGPD.',
     simpleSummary:
       'Resolución administrativa de inscripción de NutriDiversa en el Registro Nacional de Asociaciones con el número 632919.',
-  },
-  {
-    id: 'doc-dossier-institucional-v1',
-    title: 'Dossier Institucional NutriDiversa (Versión 1.0 - Noviembre 2026)',
-    version: 'Versión 1.0 · Noviembre 2026',
-    date: 'Noviembre de 2026',
-    pages: '16 páginas',
-    fileName: 'Dossier-Institucional-NutriDiversa-2026-v1.pdf',
-    downloadUrl: '/documentos/Dossier-Institucional-NutriDiversa-2026-v1.pdf',
-    summary:
-      'Presentación general de la entidad, misión, visión, valores, líneas estratégicas y primer proyecto piloto de alimentación y autismo en la provincia de Alicante (16 páginas).',
-    simpleSummary:
-      'Documento de 16 páginas con la presentación general de NutriDiversa, nuestra misión y el primer proyecto piloto.',
   },
 ];
 

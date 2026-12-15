@@ -127,8 +127,14 @@ function extractProfileFromSearch(search: string): ContactProfileTab | null {
   try {
     const params = new URLSearchParams(search);
     const perfil = params.get('perfil');
-    if (perfil === 'familia' || perfil === 'entidad' || perfil === 'socio') {
-      return perfil;
+    if (
+      perfil === 'ayudar' ||
+      perfil === 'socio' ||
+      perfil === 'entidad' ||
+      perfil === 'general' ||
+      perfil === 'familia'
+    ) {
+      return perfil as ContactProfileTab;
     }
   } catch {}
   return null;

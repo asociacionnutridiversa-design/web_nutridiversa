@@ -19,7 +19,7 @@ export type RoutePath =
 
 export type TextScale = '100' | '115' | '130';
 
-export type ContactProfileTab = 'familia' | 'entidad' | 'socio';
+export type ContactProfileTab = 'ayudar' | 'socio' | 'entidad' | 'general' | 'familia';
 
 export interface BoardMember {
   id: string;

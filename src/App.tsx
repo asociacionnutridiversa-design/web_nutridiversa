@@ -8,6 +8,7 @@ import { ProyectoView } from './components/views/ProyectoView';
 import { GuiasView } from './components/views/GuiasView';
 import { AsociacionView } from './components/views/AsociacionView';
 import { ContactoView } from './components/views/ContactoView';
+import { ParticipaView } from './components/views/ParticipaView';
 import { TeEscuchaView } from './components/views/TeEscuchaView';
 import {
   TransparenciaView,
@@ -33,7 +34,7 @@ const MainAppContent: React.FC = () => {
       case '/proyecto':
         return <ProyectoView />;
       case '/participa':
-        return <TeEscuchaView />;
+        return <ParticipaView />;
       case '/contacto':
         return <ContactoView />;
       case '/nutridiversa-te-escucha':
@@ -61,7 +62,7 @@ const MainAppContent: React.FC = () => {
     <div className="h-screen flex flex-col bg-[#F7F3EB] text-[#20282E] overflow-hidden">
       <Header />
 
-      <main id="main-content" className="flex-1 overflow-y-auto lg:overflow-hidden focus:outline-none flex flex-col" tabIndex={-1}>
+      <main id="main-content" className="flex-1 overflow-y-auto focus:outline-none flex flex-col" tabIndex={-1}>
         {renderView()}
       </main>
 

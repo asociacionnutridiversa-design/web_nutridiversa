@@ -58,8 +58,8 @@ export const HomeView: React.FC = () => {
             </a>
 
             <a
-              href="/participa"
-              onClick={(e) => handleNav(e, '/participa')}
+              href="/participa#colabora"
+              onClick={(e) => handleNav(e, '/participa#colabora')}
               className="inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 rounded-xl border-2 border-[#1D3532] bg-[#F7F3EB] hover:bg-[#EAF5EF] text-[#1D3532] font-bold text-sm sm:text-base transition-colors text-center"
             >
               Colabora
