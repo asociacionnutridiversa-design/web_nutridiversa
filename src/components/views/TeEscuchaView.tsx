@@ -14,6 +14,7 @@ export const TeEscuchaView: React.FC = () => {
   // Campo Otro tema con límite de 50 caracteres
   const [otherTopicText, setOtherTopicText] = useState<string>('');
 
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -60,7 +61,7 @@ export const TeEscuchaView: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
 
@@ -88,13 +89,56 @@ export const TeEscuchaView: React.FC = () => {
       q3_temas: q3.map((item) => (item === 'Otro tema.' ? `Otro tema: ${otherTopicText.trim()}` : item)),
     };
 
-    // Guardado local simulado (100% anónimo, sin IP, sin cookies, sin datos de salud)
+    // Guardado local para comprobación en vista previa
     try {
       localStorage.setItem('nutridiversa_encuesta_ultima_prueba', JSON.stringify(payload));
     } catch {}
 
-    setStoredRecord(payload);
-    setSubmitted(true);
+    const apiKey = import.meta.env.VITE_WEB3FORMS_KEY || '';
+    if (!apiKey) {
+      setStoredRecord(payload);
+      setSubmitted(true);
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: apiKey,
+          subject: 'Respuesta anónima — NutriDiversa te escucha',
+          from_name: 'NutriDiversa te escucha (Anónimo)',
+          message: [
+            'Nueva respuesta del cuestionario «NutriDiversa te escucha» (sin nombre ni correo electrónico):',
+            '',
+            `1. ¿Para quién buscas información sobre alimentación?: ${payload.q1_paraQuien}`,
+            `2. ¿Encuentras información fácil de entender?: ${payload.q2_informacionFacil}`,
+            `3. ¿Sobre qué temas te gustaría encontrar información?: ${payload.q3_temas.join(' | ')}`,
+          ].join('\n'),
+        }),
+      });
+      const data = await response.json();
+      if (response.ok && data.success) {
+        setStoredRecord(payload);
+        setSubmitted(true);
+      } else {
+        setErrorMsg(
+          data.message ||
+            'No se pudo enviar tu respuesta en este momento. Puedes intentarlo de nuevo o escribirnos a info@nutridiversa.org.'
+        );
+      }
+    } catch {
+      setErrorMsg(
+        'Error de conexión. Puedes intentarlo de nuevo o escribirnos a info@nutridiversa.org.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleClearTestResponse = () => {
@@ -122,7 +166,7 @@ export const TeEscuchaView: React.FC = () => {
             NutriDiversa te escucha
           </h1>
           <p className="text-base text-[#20282E] leading-relaxed max-w-[65ch]">
-            ¿Qué dudas sobre alimentación aparecen en vuestro día a día? Queremos conocer qué temas os
+            ¿Qué dudas sobre alimentación aparecen en tu día a día? Queremos conocer qué temas te
             interesan para preparar recursos y actividades informativas.
           </p>
         </div>
@@ -137,8 +181,16 @@ export const TeEscuchaView: React.FC = () => {
         </button>
       </div>
 
+      {/* Aviso de privacidad provisional visible */}
+      <div className="bg-[#EAF5EF] border border-[#1D3532]/20 rounded-xl px-4 py-3 flex items-start sm:items-center gap-2.5 text-sm text-[#1D3532]">
+        <ShieldCheck className="w-5 h-5 text-[#1D3532] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+        <p className="font-semibold leading-snug">
+          Este cuestionario no pide tu nombre ni tu correo electrónico.
+        </p>
+      </div>
+
       {/* Contenedor del cuestionario o de confirmación */}
-      <div className="flex-grow overflow-y-auto pr-1 max-h-[64vh]">
+      <div className="flex-grow">
         {submitted ? (
           <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-[#1D3532]/20 p-6 sm:p-8 space-y-5 shadow-sm text-center">
             <div className="w-14 h-14 bg-[#EAF5EF] text-[#1D3532] rounded-full flex items-center justify-center mx-auto">
@@ -208,17 +260,17 @@ export const TeEscuchaView: React.FC = () => {
             {/* En escritorio: Preguntas 1 y 2 lado a lado; en móvil: vertical */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
               {/* Pregunta 1 */}
-              <fieldset className="bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 flex flex-col justify-between space-y-3 shadow-2xs">
+              <fieldset className="min-w-0 w-full bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 flex flex-col justify-between space-y-3 shadow-2xs">
                 <legend className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
                   1. ¿Para quién buscas información sobre alimentación?
                 </legend>
-                <p className="text-[11px] text-[#A94F1D] font-semibold">Marca una opción.</p>
+                <p className="text-xs text-[#A94F1D] font-semibold">Marca una opción.</p>
 
                 <div className="space-y-2 pt-1">
                   {q1Options.map((opt) => (
                     <label
                       key={opt}
-                      className={`flex items-center gap-2.5 p-2 rounded-xl border text-xs sm:text-sm cursor-pointer transition-colors ${
+                      className={`flex items-center gap-2.5 min-h-[44px] px-3 py-2.5 rounded-xl border text-sm cursor-pointer transition-colors ${
                         q1 === opt
                           ? 'bg-[#EAF5EF] border-[#1D3532] font-semibold text-[#1D3532]'
                           : 'bg-white border-[#1D3532]/15 text-[#20282E] hover:bg-[#F7F3EB]'
@@ -230,26 +282,26 @@ export const TeEscuchaView: React.FC = () => {
                         value={opt}
                         checked={q1 === opt}
                         onChange={() => setQ1(opt)}
-                        className="w-4 h-4 text-[#1D3532] focus:ring-[#1D3532]"
+                        className="w-4 h-4 shrink-0 text-[#1D3532] focus:ring-[#1D3532]"
                       />
-                      <span>{opt}</span>
+                      <span className="leading-snug break-words">{opt}</span>
                     </label>
                   ))}
                 </div>
               </fieldset>
 
               {/* Pregunta 2 */}
-              <fieldset className="bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 flex flex-col justify-between space-y-3 shadow-2xs">
+              <fieldset className="min-w-0 w-full bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 flex flex-col justify-between space-y-3 shadow-2xs">
                 <legend className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
                   2. Cuando tienes dudas sobre alimentación, ¿encuentras información fácil de entender?
                 </legend>
-                <p className="text-[11px] text-[#A94F1D] font-semibold">Marca una opción.</p>
+                <p className="text-xs text-[#A94F1D] font-semibold">Marca una opción.</p>
 
                 <div className="space-y-2 pt-1">
                   {q2Options.map((opt) => (
                     <label
                       key={opt}
-                      className={`flex items-center gap-2.5 p-2 rounded-xl border text-xs sm:text-sm cursor-pointer transition-colors ${
+                      className={`flex items-center gap-2.5 min-h-[44px] px-3 py-2.5 rounded-xl border text-sm cursor-pointer transition-colors ${
                         q2 === opt
                           ? 'bg-[#EAF5EF] border-[#1D3532] font-semibold text-[#1D3532]'
                           : 'bg-white border-[#1D3532]/15 text-[#20282E] hover:bg-[#F7F3EB]'
@@ -261,9 +313,9 @@ export const TeEscuchaView: React.FC = () => {
                         value={opt}
                         checked={q2 === opt}
                         onChange={() => setQ2(opt)}
-                        className="w-4 h-4 text-[#1D3532] focus:ring-[#1D3532]"
+                        className="w-4 h-4 shrink-0 text-[#1D3532] focus:ring-[#1D3532]"
                       />
-                      <span>{opt}</span>
+                      <span className="leading-snug break-words">{opt}</span>
                     </label>
                   ))}
                 </div>
@@ -271,7 +323,7 @@ export const TeEscuchaView: React.FC = () => {
             </div>
 
             {/* Pregunta 3 a todo el ancho */}
-            <fieldset className="bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 space-y-3 shadow-2xs">
+            <fieldset className="min-w-0 w-full bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 space-y-3 shadow-2xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                 <legend className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
                   3. ¿Sobre qué temas te gustaría encontrar información?
@@ -288,7 +340,7 @@ export const TeEscuchaView: React.FC = () => {
                   return (
                     <label
                       key={opt}
-                      className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-xs sm:text-sm transition-colors ${
+                      className={`flex items-start gap-2.5 min-h-[44px] px-3 py-2.5 rounded-xl border text-sm transition-colors ${
                         isDisabled
                           ? 'opacity-50 cursor-not-allowed bg-gray-50 border-gray-200 text-gray-500'
                           : isChecked
@@ -301,9 +353,9 @@ export const TeEscuchaView: React.FC = () => {
                         checked={isChecked}
                         disabled={isDisabled}
                         onChange={() => handleQ3Toggle(opt)}
-                        className="w-4 h-4 mt-0.5 rounded border-[#1D3532]/30 text-[#1D3532] focus:ring-[#1D3532] disabled:cursor-not-allowed"
+                        className="w-4 h-4 mt-0.5 shrink-0 rounded border-[#1D3532]/30 text-[#1D3532] focus:ring-[#1D3532] disabled:cursor-not-allowed"
                       />
-                      <span>{opt}</span>
+                      <span className="leading-snug break-words">{opt}</span>
                     </label>
                   );
                 })}
@@ -343,17 +395,18 @@ export const TeEscuchaView: React.FC = () => {
             </fieldset>
 
             {/* Botón de envío e indicaciones */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-              <div className="flex items-center gap-2 text-xs text-[#20282E]/80">
-                <ShieldCheck className="w-4 h-4 text-[#1D3532] shrink-0" />
-                <span>Cuestionario 100% anónimo. No solicita nombre ni correo electrónico.</span>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2">
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-[#20282E]/90">
+                <ShieldCheck className="w-4 h-4 text-[#1D3532] shrink-0" aria-hidden="true" />
+                <span>Este cuestionario no pide tu nombre ni tu correo electrónico.</span>
               </div>
 
               <button
                 type="submit"
-                className="w-full sm:w-auto min-h-[46px] px-8 py-2.5 rounded-xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-sm sm:text-base transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1D3532]"
+                disabled={isSubmitting}
+                className="w-full sm:w-auto min-h-[46px] px-8 py-2.5 rounded-xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-sm sm:text-base transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1D3532] disabled:opacity-50"
               >
-                Enviar respuesta
+                {isSubmitting ? 'Enviando...' : 'Enviar respuesta'}
               </button>
             </div>
           </form>
@@ -361,7 +414,7 @@ export const TeEscuchaView: React.FC = () => {
       </div>
 
       {/* Pie informativo */}
-      <div className="pt-2 border-t border-[#1D3532]/15 text-xs text-[#20282E] flex justify-between">
+      <div className="pt-2 border-t border-[#1D3532]/15 text-xs text-[#20282E] flex flex-wrap items-center justify-between gap-2">
         <span>NutriDiversa te escucha · Recurso de escucha comunitaria</span>
         <span>Sede en Alicante</span>
       </div>

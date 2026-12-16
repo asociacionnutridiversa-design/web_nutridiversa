@@ -257,13 +257,13 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     links: [
       {
         label: 'Abrir los recursos para familias de la AESAN',
-        url: 'https://www.aesan.gob.es/AECOSAN/web/nutricion/seccion/familias.htm',
+        url: 'https://www.aesan.gob.es/nutricion/recomendaciones-dieteticas/familias',
         isPrimary: true,
       },
     ],
     entity: 'AESAN',
     metadata: 'Fuente: AESAN · Colección en línea · Revisión: 22/11/2026',
-    url: 'https://www.aesan.gob.es/AECOSAN/web/nutricion/seccion/familias.htm',
+    url: 'https://www.aesan.gob.es/nutricion/recomendaciones-dieteticas/familias',
   },
   {
     id: 3,
@@ -278,13 +278,13 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     links: [
       {
         label: 'Abrir las guías en lectura fácil de Plena inclusión Región de Murcia',
-        url: 'https://plenainclusionmurcia.org/publicaciones/guias-de-salud-y-bienestar-en-lectura-facil/',
+        url: 'https://plenainclusionmurcia.org/c/proyectos/guias-lectura-facil/',
         isPrimary: true,
       },
     ],
     entity: 'Plena inclusión Región de Murcia',
     metadata: 'Fuente: Plena inclusión Región de Murcia · Colección en línea · Revisión: 22/11/2026',
-    url: 'https://plenainclusionmurcia.org/publicaciones/guias-de-salud-y-bienestar-en-lectura-facil/',
+    url: 'https://plenainclusionmurcia.org/c/proyectos/guias-lectura-facil/',
   },
   {
     id: 4,
@@ -325,7 +325,7 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     links: [
       {
         label: 'Abrir El cuidado de mi salud en lectura fácil (PDF)',
-        url: 'https://centroautismo.es/wp-content/uploads/2024/05/LF_ElCuidadoDeMiSalud_CentroAutismo.pdf',
+        url: 'https://www.dsca.gob.es/sites/default/files/publicaciones/El-cuidado-de-mi-salud.pdf',
         isPrimary: true,
       },
       {
@@ -336,7 +336,7 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     ],
     entity: 'Confederación Autismo España / Real Patronato sobre Discapacidad',
     metadata: 'Guía original 2019 · Adaptación 2024 · Última revisión editorial: 22/11/2026',
-    url: 'https://centroautismo.es/wp-content/uploads/2024/05/LF_ElCuidadoDeMiSalud_CentroAutismo.pdf',
+    url: 'https://www.dsca.gob.es/sites/default/files/publicaciones/El-cuidado-de-mi-salud.pdf',
   },
   {
     id: 6,
@@ -417,14 +417,14 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     reviewDate: '22/11/2026',
     links: [
       {
-        label: 'Abrir el informe oficial de la AESAN (PDF)',
-        url: 'https://www.aesan.gob.es/AECOSAN/docs/documentos/seguridad_alimentaria/evaluacion_riesgos/informes_comite/DISCAPACIDAD_VISUAL.pdf',
+        label: 'Abrir el informe en la revista de la AESAN (PDF)',
+        url: 'https://www.aesan.gob.es/dam/jcr:ed009337-0085-4c40-8a9d-4941400ca954/comite_cientifico_35.pdf#page=11',
         isPrimary: true,
       },
     ],
     entity: 'Comité Científico de la AESAN',
     metadata: 'Aprobado 2021 · Publicado 2022 · Revisión: 22/11/2026',
-    url: 'https://www.aesan.gob.es/AECOSAN/docs/documentos/seguridad_alimentaria/evaluacion_riesgos/informes_comite/DISCAPACIDAD_VISUAL.pdf',
+    url: 'https://www.aesan.gob.es/dam/jcr:ed009337-0085-4c40-8a9d-4941400ca954/comite_cientifico_35.pdf#page=11',
   },
   {
     id: 9,
@@ -439,13 +439,13 @@ export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
     links: [
       {
         label: 'Buscar una enfermedad rara en Orphanet',
-        url: 'https://www.orpha.net/es/disease/list',
+        url: 'https://www.orpha.net/es/disease',
         isPrimary: true,
       },
     ],
     entity: 'Orphanet (Consorcio Europeo de Enfermedades Raras)',
     metadata: 'Base de datos en línea · Última revisión editorial: 22/11/2026',
-    url: 'https://www.orpha.net/es/disease/list',
+    url: 'https://www.orpha.net/es/disease',
   },
   {
     id: 10,

@@ -28,58 +28,57 @@ export const GuiasView: React.FC = () => {
       : visibleResources.filter((r) => r.categoryId === selectedCategory);
 
   return (
-    <div className="w-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
-      {/* Cabecera y filtros accesibles por teclado */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#1D3532]/15 pb-3">
-        <div className="space-y-1.5 max-w-2xl">
-          <h1 className="text-[clamp(1.65rem,4vw,2.5rem)] font-bold text-[#1D3532] leading-tight">
-            Biblioteca de NutriDiversa
-          </h1>
-          <p className="text-base text-[#20282E] leading-relaxed max-w-[65ch]">
-            Encuentra guías y otros recursos sobre alimentación y nutrición. En cada ficha te contamos para quién es el recurso, qué encontrarás y por dónde empezar.
-          </p>
-        </div>
+    <div className="w-full flex flex-col justify-between py-5 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-5">
+      {/* Cabecera en 3 bloques verticales alineados a la izquierda a todo el ancho */}
+      <div className="w-full flex flex-col items-start gap-4 border-b border-[#1D3532]/15 pb-5 text-left">
+        {/* 1. Título */}
+        <h1 className="w-full text-[clamp(1.65rem,4vw,2.5rem)] font-bold text-[#1D3532] leading-tight">
+          Biblioteca de NutriDiversa
+        </h1>
 
-        {/* 6 Categorías exactas navegables por teclado y móvil con scroll horizontal suave sin desbordar */}
-        <div className="w-full md:w-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 overflow-hidden">
-          <nav
-            aria-label="Filtro de categorías de la Biblioteca"
-            className="flex items-center gap-1.5 overflow-x-auto py-1.5 max-w-full w-full scrollbar-thin"
+        {/* 2. Párrafo introductorio (16px en móvil, salto de línea natural en escritorio) */}
+        <p className="w-full text-[16px] text-[#20282E] leading-relaxed">
+          Encuentra guías y otros recursos sobre alimentación y nutrición. En cada ficha te contamos para quién es el recurso, qué encontrarás y por dónde empezar.
+        </p>
+
+        {/* 3. Todos los botones de filtro debajo, sin scroll horizontal ni flechas */}
+        <nav
+          aria-label="Filtro de categorías de la Biblioteca"
+          className="w-full flex flex-wrap items-stretch gap-2.5 pt-1"
+        >
+          <button
+            type="button"
+            aria-pressed={selectedCategory === 'todas'}
+            onClick={() => setSelectedCategory('todas')}
+            className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold whitespace-normal text-left sm:text-center leading-snug transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+              selectedCategory === 'todas'
+                ? 'bg-[#1D3532] text-white shadow-xs'
+                : 'bg-white border border-[#1D3532]/25 text-[#1D3532] hover:bg-[#EAF5EF]'
+            }`}
           >
+            Todas ({visibleResources.length})
+          </button>
+          {LIBRARY_CATEGORIES.map((cat) => (
             <button
+              key={cat.id}
               type="button"
-              aria-pressed={selectedCategory === 'todas'}
-              onClick={() => setSelectedCategory('todas')}
-              className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shrink-0 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
-                selectedCategory === 'todas'
+              aria-pressed={selectedCategory === cat.id}
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`min-h-[44px] max-w-full px-4 py-2 rounded-xl text-sm font-bold whitespace-normal text-left sm:text-center leading-snug transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+                selectedCategory === cat.id
                   ? 'bg-[#1D3532] text-white shadow-xs'
-                  : 'bg-white border border-[#1D3532]/20 text-[#1D3532] hover:bg-[#EAF5EF]'
+                  : 'bg-white border border-[#1D3532]/25 text-[#1D3532] hover:bg-[#EAF5EF]'
               }`}
             >
-              Todas ({visibleResources.length})
+              {cat.name}
             </button>
-            {LIBRARY_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                aria-pressed={selectedCategory === cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shrink-0 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
-                  selectedCategory === cat.id
-                    ? 'bg-[#1D3532] text-white shadow-xs'
-                    : 'bg-white border border-[#1D3532]/20 text-[#1D3532] hover:bg-[#EAF5EF]'
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
-          </nav>
-        </div>
+          ))}
+        </nav>
       </div>
 
-      {/* Cuadrícula desplazable con las 10 fichas + tarjeta final */}
-      <div className="flex-grow overflow-y-auto pr-1 max-h-[62vh]">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {/* Cuadrícula con las 9 fichas visibles + tarjeta final */}
+      <div className="flex-grow">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredResources.map((res, index) => {
             const ordinal = index + 1;
             return (
@@ -92,13 +91,13 @@ export const GuiasView: React.FC = () => {
                 }`}
               >
                 <div className="space-y-2.5">
-                  {/* Categoría y número de ficha ajustado al listado visible */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#A94F1D] truncate">
+                  {/* Categoría y número de ficha coherente con el listado */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#A94F1D]">
                       {res.categoryName}
                     </span>
                     <span className="text-[11px] text-[#20282E]/70 shrink-0 font-medium bg-[#F7F3EB] px-2 py-0.5 rounded-md">
-                      Ficha {ordinal} de {visibleResources.length}
+                      Ficha {ordinal} de {filteredResources.length}
                     </span>
                   </div>
 
@@ -144,13 +143,13 @@ export const GuiasView: React.FC = () => {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex items-center justify-between w-full min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+                      className={`inline-flex items-center justify-between gap-2 w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
                         link.isPrimary
                           ? 'bg-[#1D3532] hover:bg-[#A94F1D] text-white'
                           : 'border border-[#1D3532] bg-white text-[#1D3532] hover:bg-[#F7F3EB]'
                       }`}
                     >
-                      <span className="truncate mr-1">{link.label}</span>
+                      <span className="text-left leading-snug break-words">{link.label}</span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </a>
                   ))}

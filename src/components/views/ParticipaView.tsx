@@ -121,8 +121,8 @@ export const ParticipaView: React.FC = () => {
                 NutriDiversa te escucha
               </h2>
               <p className="text-sm sm:text-base text-[#20282E] leading-relaxed max-w-2xl">
-                ¿Qué dudas sobre alimentación aparecen en vuestro día a día? Queremos conocer qué
-                temas os interesan para preparar recursos y actividades informativas.
+                ¿Qué dudas sobre alimentación aparecen en tu día a día? Queremos conocer qué temas te
+                interesan para preparar recursos y actividades informativas.
               </p>
               <div className="pt-2">
                 <a

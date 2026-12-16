@@ -83,8 +83,8 @@ export const HomeView: React.FC = () => {
             aria-label="Primer proyecto piloto"
             className="w-full max-w-[460px] bg-[#FFF9F3] rounded-2xl border border-[#D96820]/30 shadow-2xs p-4 sm:p-5 space-y-2.5 transition-colors hover:border-[#D96820]"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="uppercase tracking-[0.08em] text-[11px] font-bold text-[#A94F1D]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="uppercase tracking-[0.08em] text-xs lg:text-[0.6875rem] font-bold text-[#A94F1D]">
                 PRIMER PROYECTO PILOTO
               </span>
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EAF5EF] text-[#1D3532] border border-[#1D3532]/20">
@@ -92,7 +92,7 @@ export const HomeView: React.FC = () => {
               </span>
             </div>
 
-            <h2 className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
+            <h2 className="text-lg lg:text-base font-bold text-[#1D3532] leading-snug">
               Alimentación y autismo en familias de menores y jóvenes de 6 a 17 años
             </h2>
 
@@ -100,10 +100,10 @@ export const HomeView: React.FC = () => {
               <a
                 href="/proyecto"
                 onClick={(e) => handleNav(e, '/proyecto')}
-                className="inline-flex items-center font-bold text-xs sm:text-sm text-[#A94F1D] hover:text-[#1D3532] transition-colors group"
+                className="inline-flex items-center min-h-[44px] py-2 font-bold text-base lg:text-sm text-[#A94F1D] hover:text-[#1D3532] transition-colors group"
               >
                 <span>Conocer el proyecto</span>
-                <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 ml-1.5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </a>
             </div>
           </aside>
@@ -115,14 +115,14 @@ export const HomeView: React.FC = () => {
         {TRUST_BAND_ITEMS.map((item, idx) => (
           <div
             key={item.label}
-            className="bg-white/80 rounded-xl border border-[#1D3532]/15 p-3 flex items-start gap-2.5 shadow-2xs"
+            className="bg-white/80 rounded-xl border border-[#1D3532]/30 lg:border-[#1D3532]/15 p-4 lg:p-3 flex items-start gap-3 lg:gap-2.5 shadow-2xs"
           >
-            <div className="mt-0.5">{trustIcons[idx]}</div>
-            <div className="space-y-0.5">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#A94F1D]">
+            <div className="mt-0.5 shrink-0">{trustIcons[idx]}</div>
+            <div className="space-y-1 lg:space-y-0.5 min-w-0">
+              <p className="text-sm lg:text-[0.6875rem] font-bold uppercase tracking-wider text-[#A94F1D]">
                 {item.label}
               </p>
-              <p className="text-xs sm:text-sm font-bold text-[#20282E] leading-snug">
+              <p className="text-base lg:text-sm font-bold text-[#20282E] leading-snug break-words">
                 {item.value}
               </p>
             </div>

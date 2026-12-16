@@ -19,6 +19,7 @@ export const ProyectoView: React.FC = () => {
   const [isNoticeOpen, setIsNoticeOpen] = useState<boolean>(false);
   const [emailAdulto, setEmailAdulto] = useState<string>('');
   const [wantsNotice, setWantsNotice] = useState<boolean>(false); // desmarcada por defecto
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [emailError, setEmailError] = useState<string | null>(null);
 
@@ -73,8 +74,8 @@ export const ProyectoView: React.FC = () => {
     },
   ];
 
-  // Validación y envío del formulario
-  const handleNoticeSubmit = (e: React.FormEvent) => {
+  // Validación y envío del formulario (Web3Forms -> info@nutridiversa.org si hay VITE_WEB3FORMS_KEY)
+  const handleNoticeSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setEmailError(null);
 
@@ -91,13 +92,51 @@ export const ProyectoView: React.FC = () => {
       return;
     }
 
-    // Registro en vista previa (confirmación local sin backend externo)
-    setSubmitted(true);
+    const apiKey = import.meta.env.VITE_WEB3FORMS_KEY || '';
+    if (!apiKey) {
+      // Registro en vista previa (confirmación local sin clave Web3Forms configurada)
+      setSubmitted(true);
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: apiKey,
+          subject: 'Aviso de apertura — Proyecto piloto Alicante',
+          from_name: 'Web NutriDiversa (Proyecto piloto)',
+          replyto: emailTrimmed,
+          email: emailTrimmed,
+          message: `Solicitud de aviso de apertura del proyecto piloto (Alimentación y autismo 6-17 años, Alicante).\nCorreo electrónico: ${emailTrimmed}\nConsentimiento de aviso marcado: Sí`,
+        }),
+      });
+      const data = await response.json();
+      if (response.ok && data.success) {
+        setSubmitted(true);
+      } else {
+        setEmailError(
+          data.message ||
+            'No se pudo registrar el aviso en este momento. Puedes escribirnos directamente a info@nutridiversa.org.'
+        );
+      }
+    } catch {
+      setEmailError(
+        'Error de conexión. Puedes solicitar el aviso escribiendo directamente a info@nutridiversa.org.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="w-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
-      <div className="border-b border-[#1D3532]/15 pb-3 space-y-2">
+    <div className="w-full flex flex-col py-5 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
+      <div className="border-b border-[#1D3532]/15 pb-4 space-y-2">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
             Primer proyecto piloto · Alicante
@@ -116,8 +155,8 @@ export const ProyectoView: React.FC = () => {
         </p>
       </div>
 
-      {/* Contenedor con scroll interno para que la pantalla encaje sin desbordar el viewport global */}
-      <div className="flex-grow overflow-y-auto pr-1 space-y-4 max-h-[60vh] sm:max-h-[64vh]">
+      {/* Flujo vertical natural sin restricciones de altura ni scroll interno */}
+      <div className="w-full space-y-6">
         {/* 2. Cómo funcionará el proyecto */}
         <section aria-labelledby="fases-heading" className="space-y-3">
           <h2 id="fases-heading" className="text-base sm:text-lg font-bold text-[#1D3532]">
@@ -149,13 +188,14 @@ export const ProyectoView: React.FC = () => {
           {/* Barra de cabecera del aviso */}
           <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FFFDF9]">
             <button
+              id="aviso-heading"
               type="button"
               onClick={() => setIsNoticeOpen((prev) => !prev)}
               aria-expanded={isNoticeOpen}
               aria-controls="panel-aviso-participacion"
-              className="flex items-center gap-2.5 text-left font-bold text-sm sm:text-base text-[#1D3532] hover:text-[#A94F1D] focus:outline-none focus:ring-2 focus:ring-[#1D3532] rounded-lg p-1 transition-colors"
+              className="flex items-center justify-between sm:justify-start gap-2.5 min-h-[44px] w-full sm:w-auto text-left font-bold text-sm sm:text-base text-[#1D3532] hover:text-[#A94F1D] focus:outline-none focus:ring-2 focus:ring-[#1D3532] rounded-lg p-1 transition-colors"
             >
-              <span>¿Quieres recibir aviso cuando se abra la participación?</span>
+              <span className="leading-snug break-words">¿Quieres recibir aviso cuando se abra la participación?</span>
               {isNoticeOpen ? (
                 <ChevronUp className="w-5 h-5 text-[#A94F1D] shrink-0" aria-hidden="true" />
               ) : (
@@ -170,7 +210,7 @@ export const ProyectoView: React.FC = () => {
                 e.preventDefault();
                 navigateTo('/contacto');
               }}
-              className="inline-flex items-center text-xs sm:text-sm font-bold text-[#A94F1D] hover:text-[#1D3532] underline hover:no-underline shrink-0 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#1D3532] rounded"
+              className="inline-flex items-center min-h-[44px] text-xs sm:text-sm font-bold text-[#A94F1D] hover:text-[#1D3532] underline hover:no-underline shrink-0 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#1D3532] rounded self-start sm:self-auto"
             >
               Contacto
             </a>
@@ -261,9 +301,10 @@ export const ProyectoView: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-xs sm:text-sm transition-colors shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#1D3532]"
+                    disabled={isSubmitting}
+                    className="w-full sm:w-auto inline-flex items-center justify-center text-center min-h-[44px] px-5 py-2.5 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-xs sm:text-sm transition-colors shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#1D3532] disabled:opacity-50"
                   >
-                    Avísame cuando se abra la participación
+                    {isSubmitting ? 'Enviando...' : 'Avísame cuando se abra la participación'}
                   </button>
                 </form>
               )}
@@ -274,7 +315,7 @@ export const ProyectoView: React.FC = () => {
         {/* 4. Recurso visual para la mesa */}
         <section
           aria-labelledby="recurso-visual-heading"
-          className="bg-[#E5EEE4] rounded-2xl border border-[#1D3532]/20 p-5 sm:p-6 space-y-4"
+          className="bg-[#E5EEE4] rounded-2xl border border-[#1D3532]/20 p-4 sm:p-6 space-y-4"
         >
           <div className="space-y-1.5">
             <h2 id="recurso-visual-heading" className="text-lg sm:text-xl font-bold text-[#1D3532]">
@@ -285,7 +326,7 @@ export const ProyectoView: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
             {visualCards.map((card) => {
               const isSelected = activeBoardMsg === card.message;
               return (
@@ -293,14 +334,16 @@ export const ProyectoView: React.FC = () => {
                   key={card.id}
                   type="button"
                   onClick={() => setActiveBoardMsg(card.message)}
-                  className={`p-5 rounded-2xl border flex flex-col items-center justify-center text-center gap-2.5 transition-all min-h-[120px] focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+                  className={`min-w-0 p-3.5 sm:p-5 rounded-2xl border flex flex-col items-center justify-center text-center gap-2.5 transition-all min-h-[120px] focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
                     isSelected
                       ? 'bg-white border-[#1D3532] shadow-sm ring-2 ring-[#1D3532]/30'
                       : 'bg-white/90 border-[#1D3532]/20 hover:bg-white'
                   }`}
                 >
                   {card.icon}
-                  <span className="text-sm sm:text-base font-bold text-[#1D3532]">{card.label}</span>
+                  <span className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug break-words">
+                    {card.label}
+                  </span>
                 </button>
               );
             })}
