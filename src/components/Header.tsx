@@ -114,10 +114,10 @@ export const Header: React.FC = () => {
           />
         </a>
 
-        {/* Centro: Menú de navegación en el orden exacto */}
+        {/* Centro: Menú de navegación en el orden exacto (visible en >= 1024px) */}
         <nav
           aria-label="Navegación principal"
-          className="hidden xl:flex items-center gap-1"
+          className="hidden lg:flex items-center gap-1"
         >
           {navItems.map((item) => {
             const isActive =
@@ -320,49 +320,62 @@ export const Header: React.FC = () => {
             )}
           </div>
 
-          {/* Botón de menú móvil / tablet (44x44px mínimo garantizado) */}
+          {/* Botón de menú móvil / tablet (48x48px mínimo táctil para < 1024px) */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-menu"
-            aria-label={mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-            className="xl:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-[#1D3532]/25 bg-white text-[#1D3532] hover:bg-[#EAF5EF]"
+            aria-label={mobileMenuOpen ? 'Cerrar menú principal' : 'Abrir menú principal'}
+            className="lg:hidden inline-flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl border border-[#1D3532]/25 bg-white text-[#1D3532] hover:bg-[#EAF5EF] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532]"
           >
             {mobileMenuOpen ? (
-              <X className="w-5 h-5" aria-hidden="true" />
+              <X className="w-6 h-6" aria-hidden="true" />
             ) : (
-              <Menu className="w-5 h-5" aria-hidden="true" />
+              <Menu className="w-6 h-6" aria-hidden="true" />
             )}
           </button>
         </div>
       </div>
 
-      {/* Menú desplegable móvil limpio sin scroll horizontal */}
+      {/* Menú desplegable móvil y tablet limpio, accesible y táctil (< 1024px) */}
       {mobileMenuOpen && (
         <nav
           id="mobile-nav-menu"
-          aria-label="Navegación móvil"
-          className="xl:hidden bg-white border-b border-[#1D3532]/20 px-4 py-4 space-y-1.5 shadow-lg"
+          aria-label="Navegación móvil y tablet"
+          className="lg:hidden bg-white border-b border-[#1D3532]/20 px-4 py-4 space-y-3 shadow-lg max-h-[calc(100vh-80px)] overflow-y-auto"
         >
-          {navItems.map((item) => {
-            const isActive = activeRoute === item.matchRoute;
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                aria-current={isActive ? 'page' : undefined}
-                className={`flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-base font-bold ${
-                  isActive
-                    ? 'bg-[#EAF5EF] text-[#1D3532]'
-                    : 'text-[#1D3532] hover:bg-[#F7F3EB]'
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
+          <div className="flex flex-col space-y-2">
+            {navItems.map((item) => {
+              const isActive = activeRoute === item.matchRoute;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex items-center min-h-[48px] px-4 py-3 rounded-xl text-base font-bold transition-colors ${
+                    isActive
+                      ? 'bg-[#EAF5EF] text-[#1D3532] border-l-4 border-[#1D3532]'
+                      : 'text-[#1D3532] hover:bg-[#F7F3EB]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
+
+          {/* Botón de acción destacado "Colabora" al pie del menú móvil */}
+          <div className="pt-3 border-t border-[#1D3532]/10">
+            <a
+              href="/participa#colabora"
+              onClick={(e) => handleNavClick(e, '/participa#colabora')}
+              className="flex items-center justify-center w-full min-h-[48px] px-5 py-3 rounded-xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-base transition-colors shadow-xs"
+            >
+              Colabora con NutriDiversa
+            </a>
+          </div>
         </nav>
       )}
     </header>

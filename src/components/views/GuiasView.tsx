@@ -28,29 +28,29 @@ export const GuiasView: React.FC = () => {
       : visibleResources.filter((r) => r.categoryId === selectedCategory);
 
   return (
-    <div className="w-full h-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
+    <div className="w-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
       {/* Cabecera y filtros accesibles por teclado */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#1D3532]/15 pb-3">
         <div className="space-y-1.5 max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1D3532] leading-tight">
+          <h1 className="text-[clamp(1.65rem,4vw,2.5rem)] font-bold text-[#1D3532] leading-tight">
             Biblioteca de NutriDiversa
           </h1>
-          <p className="text-sm sm:text-base text-[#20282E] leading-relaxed">
+          <p className="text-base text-[#20282E] leading-relaxed max-w-[65ch]">
             Encuentra guías y otros recursos sobre alimentación y nutrición. En cada ficha te contamos para quién es el recurso, qué encontrarás y por dónde empezar.
           </p>
         </div>
 
-        {/* 6 Categorías exactas navegables por teclado y móvil */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        {/* 6 Categorías exactas navegables por teclado y móvil con scroll horizontal suave sin desbordar */}
+        <div className="w-full md:w-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 overflow-hidden">
           <nav
             aria-label="Filtro de categorías de la Biblioteca"
-            className="flex items-center gap-1.5 overflow-x-auto py-1 max-w-full"
+            className="flex items-center gap-1.5 overflow-x-auto py-1.5 max-w-full w-full scrollbar-thin"
           >
             <button
               type="button"
               aria-pressed={selectedCategory === 'todas'}
               onClick={() => setSelectedCategory('todas')}
-              className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shrink-0 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
                 selectedCategory === 'todas'
                   ? 'bg-[#1D3532] text-white shadow-xs'
                   : 'bg-white border border-[#1D3532]/20 text-[#1D3532] hover:bg-[#EAF5EF]'
@@ -64,7 +64,7 @@ export const GuiasView: React.FC = () => {
                 type="button"
                 aria-pressed={selectedCategory === cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+                className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shrink-0 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
                   selectedCategory === cat.id
                     ? 'bg-[#1D3532] text-white shadow-xs'
                     : 'bg-white border border-[#1D3532]/20 text-[#1D3532] hover:bg-[#EAF5EF]'

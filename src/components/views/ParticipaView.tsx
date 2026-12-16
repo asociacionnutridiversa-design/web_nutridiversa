@@ -11,13 +11,13 @@ export const ParticipaView: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full flex flex-col justify-between py-5 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
       {/* Encabezado */}
       <div className="border-b border-[#1D3532]/15 pb-4 space-y-1.5 max-w-3xl">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1D3532] leading-tight">
+        <h1 className="text-[clamp(1.65rem,4vw,2.5rem)] font-bold text-[#1D3532] leading-tight">
           Participa y colabora
         </h1>
-        <p className="text-lg sm:text-xl font-bold text-[#A94F1D]">
+        <p className="text-xl sm:text-2xl font-bold text-[#A94F1D]">
           ¡Te estamos esperando!
         </p>
       </div>

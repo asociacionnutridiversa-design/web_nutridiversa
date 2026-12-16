@@ -96,7 +96,7 @@ export const ProyectoView: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
+    <div className="w-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
       <div className="border-b border-[#1D3532]/15 pb-3 space-y-2">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
@@ -107,11 +107,11 @@ export const ProyectoView: React.FC = () => {
           </span>
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#1D3532] leading-tight">
+        <h1 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold text-[#1D3532] leading-tight">
           Alimentación y autismo en familias de menores y jóvenes de 6 a 17 años
         </h1>
 
-        <p className="text-sm sm:text-base text-[#20282E] leading-relaxed max-w-4xl">
+        <p className="text-base text-[#20282E] leading-relaxed max-w-[65ch]">
           Estamos preparando en Alicante un proyecto para conocer qué dificultades relacionadas con la alimentación encuentran las familias y personas cuidadoras de niños, niñas y adolescentes autistas de 6 a 17 años. A partir de sus respuestas, prepararemos materiales y una actividad informativa en grupo.
         </p>
       </div>

@@ -104,22 +104,22 @@ export const QueHacemosView: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-5">
+    <div className="w-full flex flex-col justify-between py-5 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-5">
       {/* 1. Encabezado e introducción: un solo encabezado */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1D3532]/15 pb-4">
         <div className="space-y-1.5 max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1D3532] leading-tight">
+          <h1 className="text-[clamp(1.65rem,4vw,2.5rem)] font-bold text-[#1D3532] leading-tight">
             Qué hacemos
           </h1>
-          <p className="text-sm sm:text-base text-[#20282E] leading-relaxed">
+          <p className="text-base text-[#20282E] leading-relaxed max-w-[65ch]">
             Nuestro objetivo es que la información y los recursos sobre alimentación y nutrición sean
             fáciles de entender y útiles en tu día a día.
           </p>
         </div>
 
-        {/* Selector de pestañas internas con navegación por teclado accesible */}
+        {/* Selector de pestañas internas con navegación por teclado accesible (full width en móvil) */}
         <div
-          className="flex items-center gap-2 bg-[#EAF5EF] p-1.5 rounded-xl border border-[#1D3532]/15 shrink-0"
+          className="flex items-center gap-2 bg-[#EAF5EF] p-1.5 rounded-xl border border-[#1D3532]/15 w-full sm:w-auto shrink-0"
           role="tablist"
           aria-label="Pestañas de Qué hacemos"
         >
@@ -133,7 +133,7 @@ export const QueHacemosView: React.FC = () => {
             tabIndex={selectedTab === 'lineas' ? 0 : -1}
             onClick={() => setSelectedTab('lineas')}
             onKeyDown={(e) => handleKeyDown(e, 'lineas')}
-            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+            className={`flex-1 sm:flex-initial min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-[#1D3532] text-center ${
               selectedTab === 'lineas'
                 ? 'bg-[#1D3532] text-white shadow-xs'
                 : 'text-[#1D3532] hover:bg-white/60'
@@ -151,7 +151,7 @@ export const QueHacemosView: React.FC = () => {
             tabIndex={selectedTab === 'temas' ? 0 : -1}
             onClick={() => setSelectedTab('temas')}
             onKeyDown={(e) => handleKeyDown(e, 'temas')}
-            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+            className={`flex-1 sm:flex-initial min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-[#1D3532] text-center ${
               selectedTab === 'temas'
                 ? 'bg-[#1D3532] text-white shadow-xs'
                 : 'text-[#1D3532] hover:bg-white/60'

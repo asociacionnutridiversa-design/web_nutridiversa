@@ -25,34 +25,34 @@ export const HomeView: React.FC = () => {
   ];
 
   return (
-    <div className="w-full h-full flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full flex flex-col justify-between py-5 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
       {/* 2. Distribución general en escritorio: Dos columnas */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center flex-grow">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center flex-grow">
         {/* 3. Columna izquierda — Texto y botones */}
-        <div className="lg:col-span-6 space-y-5">
+        <div className="lg:col-span-6 space-y-4 sm:space-y-5">
           {/* Línea introductoria */}
           <p className="uppercase tracking-[0.08em] text-xs sm:text-sm font-bold text-[#A94F1D]">
             ASOCIACIÓN DE NUTRICIÓN INCLUSIVA Y DISCAPACIDAD
           </p>
 
-          {/* Título principal de la página */}
-          <h1 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-bold text-[#1D3532] leading-[1.18]">
+          {/* Título principal de la página con fluid clamp */}
+          <h1 className="text-[clamp(1.65rem,4.5vw,2.65rem)] font-bold text-[#1D3532] leading-[1.2]">
             Alimentación y nutrición accesibles para personas con discapacidad y sus familias
           </h1>
 
           {/* Párrafo de bienvenida */}
-          <p className="text-sm sm:text-base text-[#20282E] leading-relaxed max-w-[58ch]">
+          <p className="text-base text-[#20282E] leading-relaxed max-w-[65ch]">
             Compartimos información y recursos sobre alimentación y nutrición para personas con
             discapacidad, personas autistas, personas con enfermedades raras o en situación de
             dependencia, sus familias y quienes las acompañan.
           </p>
 
-          {/* Dos botones juntos en escritorio */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+          {/* Dos botones juntos: apilados verticalmente al 100% en móvil, fila en sm+ */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full">
             <a
               href="/biblioteca"
               onClick={(e) => handleNav(e, '/biblioteca')}
-              className="inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 rounded-xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-sm sm:text-base transition-colors shadow-sm text-center"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-base transition-colors shadow-sm text-center w-full sm:w-auto"
             >
               Ver la biblioteca
             </a>
@@ -60,7 +60,7 @@ export const HomeView: React.FC = () => {
             <a
               href="/participa#colabora"
               onClick={(e) => handleNav(e, '/participa#colabora')}
-              className="inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 rounded-xl border-2 border-[#1D3532] bg-[#F7F3EB] hover:bg-[#EAF5EF] text-[#1D3532] font-bold text-sm sm:text-base transition-colors text-center"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl border-2 border-[#1D3532] bg-[#F7F3EB] hover:bg-[#EAF5EF] text-[#1D3532] font-bold text-base transition-colors text-center w-full sm:w-auto"
             >
               Colabora
             </a>
@@ -68,20 +68,20 @@ export const HomeView: React.FC = () => {
         </div>
 
         {/* 4. Columna derecha — Esquema de círculos + 5. Tarjeta del primer proyecto piloto */}
-        <div className="lg:col-span-6 flex flex-col items-center justify-center space-y-4">
-          {/* Recuadro del esquema de círculos ampliado (elemento visual principal, ~540px en 1440px) */}
+        <div className="lg:col-span-6 flex flex-col items-center justify-center space-y-4 w-full">
+          {/* Recuadro del esquema de círculos ampliado (elemento visual principal, responsive) */}
           <div className="w-full max-w-[540px] flex items-center justify-center">
             <img
               src={INSTITUTIONAL_DATA.heroDiagramUrl}
               alt="Esquema de la comunidad NutriDiversa: Personas con discapacidad, Familias, Personas cuidadoras y Entidades y profesionales en torno al logotipo central de la Asociación de Nutrición en la Discapacidad"
-              className="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain mix-blend-multiply"
+              className="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain mix-blend-multiply select-none"
             />
           </div>
 
-          {/* 5. Tarjeta del primer proyecto piloto centrada debajo del esquema (~440px, fondo cálido claro, bordes redondeados) */}
+          {/* 5. Tarjeta del primer proyecto piloto centrada debajo del esquema */}
           <aside
             aria-label="Primer proyecto piloto"
-            className="w-full max-w-[440px] bg-[#FFF9F3] rounded-2xl border border-[#D96820]/30 shadow-2xs p-4 sm:p-5 space-y-2.5 transition-colors hover:border-[#D96820]"
+            className="w-full max-w-[460px] bg-[#FFF9F3] rounded-2xl border border-[#D96820]/30 shadow-2xs p-4 sm:p-5 space-y-2.5 transition-colors hover:border-[#D96820]"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="uppercase tracking-[0.08em] text-[11px] font-bold text-[#A94F1D]">

@@ -110,18 +110,18 @@ export const TeEscuchaView: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
+    <div className="w-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
       {/* Encabezado */}
       <div className="border-b border-[#1D3532]/15 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-1 max-w-3xl">
+        <div className="space-y-1.5 max-w-3xl">
           <div className="flex items-center gap-2 text-[#A94F1D]">
             <MessageSquareHeart className="w-5 h-5" aria-hidden="true" />
             <span className="text-xs font-bold uppercase tracking-wider">Cuestionario anónimo</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1D3532] leading-tight">
+          <h1 className="text-[clamp(1.65rem,4vw,2.5rem)] font-bold text-[#1D3532] leading-tight">
             NutriDiversa te escucha
           </h1>
-          <p className="text-xs sm:text-sm text-[#20282E] leading-relaxed">
+          <p className="text-base text-[#20282E] leading-relaxed max-w-[65ch]">
             ¿Qué dudas sobre alimentación aparecen en vuestro día a día? Queremos conocer qué temas os
             interesan para preparar recursos y actividades informativas.
           </p>
@@ -130,7 +130,7 @@ export const TeEscuchaView: React.FC = () => {
         <button
           type="button"
           onClick={() => navigateTo('/participa')}
-          className="inline-flex items-center text-xs font-bold text-[#1D3532] hover:text-[#A94F1D] underline self-start sm:self-auto shrink-0 px-2 py-1"
+          className="inline-flex items-center min-h-[44px] text-sm font-bold text-[#1D3532] hover:text-[#A94F1D] underline self-start sm:self-auto shrink-0 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#1D3532] rounded"
         >
           <ArrowLeft className="w-4 h-4 mr-1" aria-hidden="true" />
           Volver a Participa

@@ -83,24 +83,24 @@ export const AsociacionView: React.FC = () => {
   ];
 
   return (
-    <div className="w-full h-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
+    <div className="w-full flex flex-col justify-between py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4">
       {/* Encabezado y pestañas */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1D3532]/15 pb-4">
         <div className="space-y-1.5 max-w-3xl">
           <p className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
             Conócenos · Gobernanza y transparencia
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1D3532] leading-tight">
+          <h1 className="text-[clamp(1.65rem,4vw,2.5rem)] font-bold text-[#1D3532] leading-tight">
             Asociación NutriDiversa
           </h1>
-          <p className="text-xs sm:text-sm text-[#20282E] leading-relaxed">
+          <p className="text-base text-[#20282E] leading-relaxed max-w-[65ch]">
             Entidad estatal sin ánimo de lucro inscrita en el Registro Nacional de Asociaciones (RNA nº 632919) con NIF G22670707 y sede en Alicante.
           </p>
         </div>
 
-        {/* Pestañas de alternancia */}
+        {/* Pestañas de alternancia (full width en móvil) */}
         <div
-          className="flex items-center gap-2 bg-[#E5EEE4] p-1.5 rounded-xl border border-[#1D3532]/15 shrink-0"
+          className="flex items-center gap-2 bg-[#E5EEE4] p-1.5 rounded-xl border border-[#1D3532]/15 w-full sm:w-auto shrink-0"
           role="tablist"
           aria-label="Secciones de Conócenos"
         >
@@ -110,7 +110,7 @@ export const AsociacionView: React.FC = () => {
             aria-selected={activeTab === 'junta'}
             aria-controls="panel-junta"
             onClick={() => setActiveTab('junta')}
-            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+            className={`flex-1 sm:flex-initial min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-[#1D3532] text-center ${
               activeTab === 'junta'
                 ? 'bg-[#1D3532] text-white shadow-xs'
                 : 'text-[#1D3532] hover:bg-white/60'
@@ -124,7 +124,7 @@ export const AsociacionView: React.FC = () => {
             aria-selected={activeTab === 'documentos'}
             aria-controls="panel-documentos"
             onClick={() => setActiveTab('documentos')}
-            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-[#1D3532] ${
+            className={`flex-1 sm:flex-initial min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-[#1D3532] text-center ${
               activeTab === 'documentos'
                 ? 'bg-[#1D3532] text-white shadow-xs'
                 : 'text-[#1D3532] hover:bg-white/60'
