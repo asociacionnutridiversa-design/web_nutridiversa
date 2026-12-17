@@ -159,7 +159,7 @@ export const ProyectoView: React.FC = () => {
       <div className="w-full space-y-6">
         {/* 2. Cómo funcionará el proyecto */}
         <section aria-labelledby="fases-heading" className="space-y-3">
-          <h2 id="fases-heading" className="text-base sm:text-lg font-bold text-[#1D3532]">
+          <h2 id="fases-heading" className="text-[1.25rem] lg:text-[1.375rem] font-bold text-[#1D3532] leading-snug">
             Cómo funcionará el proyecto
           </h2>
 
@@ -318,7 +318,7 @@ export const ProyectoView: React.FC = () => {
           className="bg-[#E5EEE4] rounded-2xl border border-[#1D3532]/20 p-4 sm:p-6 space-y-4"
         >
           <div className="space-y-1.5">
-            <h2 id="recurso-visual-heading" className="text-lg sm:text-xl font-bold text-[#1D3532]">
+            <h2 id="recurso-visual-heading" className="text-[1.25rem] lg:text-[1.375rem] font-bold text-[#1D3532] leading-snug">
               Recurso visual para la mesa
             </h2>
             <p className="text-sm sm:text-base text-[#20282E]">
@@ -359,12 +359,14 @@ export const ProyectoView: React.FC = () => {
 
       {/* 5. Alcance del proyecto */}
       <section
-        aria-label="Alcance del proyecto"
-        className="bg-[#FFFDF9] rounded-xl border border-[#1D3532]/15 p-3.5 flex items-start gap-3 text-xs sm:text-sm text-[#20282E] shrink-0"
+        aria-labelledby="alcance-proyecto-heading"
+        className="bg-[#FFFDF9] rounded-xl border border-[#1D3532]/15 p-4 sm:p-5 flex items-start gap-3 text-sm sm:text-base text-[#20282E] shrink-0"
       >
-        <ShieldAlert className="w-5 h-5 text-[#A94F1D] shrink-0 mt-0.5" aria-hidden="true" />
-        <div>
-          <h2 className="font-bold text-[#1D3532] text-xs sm:text-sm mb-0.5">Alcance del proyecto</h2>
+        <ShieldAlert className="w-5 h-5 text-[#A94F1D] shrink-0 mt-1" aria-hidden="true" />
+        <div className="space-y-1">
+          <h2 id="alcance-proyecto-heading" className="text-[1.25rem] lg:text-[1.375rem] font-bold text-[#1D3532] leading-snug">
+            Alcance del proyecto
+          </h2>
           <p className="leading-relaxed">
             Compartimos información general sobre alimentación. Las consultas sobre dietas, diagnósticos o tratamientos individuales corresponden al equipo sanitario que conoce el caso.
           </p>

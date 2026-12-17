@@ -165,8 +165,8 @@ export const AsociacionView: React.FC = () => {
         </div>
       </div>
 
-      {/* Contenido según pestaña activa */}
-      <div className="flex-grow overflow-y-auto pr-1 max-h-[46vh]">
+      {/* Contenido según pestaña activa (flujo vertical natural sin scroll interno) */}
+      <div className="w-full">
         {activeTab === 'junta' ? (
           <div id="panel-junta" role="tabpanel" className="space-y-4">
             {/* Franja de presentación en verde salvia medio (#587667) y texto blanco */}
@@ -292,22 +292,22 @@ export const AsociacionView: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-4">
           <a
-            href="/participa#colabora"
+            href="/contacto?motivo=socio"
             onClick={(e) => {
               e.preventDefault();
               navigateTo('/contacto?motivo=socio');
             }}
-            className="font-bold text-[#A94F1D] underline hover:no-underline focus:outline-none focus:ring-1 focus:ring-[#A94F1D] rounded"
+            className="inline-flex items-center min-h-[44px] font-bold text-[#A94F1D] underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-[#A94F1D] rounded px-1"
           >
             Solicitar alta de persona asociada →
           </a>
           <a
-            href="/participa#colabora"
+            href="/contacto?motivo=colaboracion"
             onClick={(e) => {
               e.preventDefault();
               navigateTo('/contacto?motivo=colaboracion');
             }}
-            className="font-bold text-[#A94F1D] underline hover:no-underline focus:outline-none focus:ring-1 focus:ring-[#A94F1D] rounded"
+            className="inline-flex items-center min-h-[44px] font-bold text-[#A94F1D] underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-[#A94F1D] rounded px-1"
           >
             Proponer una colaboración →
           </a>

@@ -22,8 +22,8 @@ export const ParticipaView: React.FC = () => {
         </p>
       </div>
 
-      {/* Contenedor desplazable sin romper viewport */}
-      <div className="flex-grow overflow-y-auto pr-1 space-y-6 max-h-[64vh]">
+      {/* Contenedor con flujo vertical natural sin scroll interno */}
+      <div className="w-full space-y-6">
         {/* 1. Tres tarjetas de colaboración */}
         <section
           id="colabora"
@@ -63,8 +63,10 @@ export const ParticipaView: React.FC = () => {
               <h2 className="text-xl font-bold text-[#1D3532] leading-snug">
                 Quiero ser socio
               </h2>
-              <p className="text-sm text-[#20282E] leading-relaxed">
-                Si quieres formar parte de NutriDiversa, puedes pedir información para asociarte.
+              <p className="text-sm sm:text-base text-[#20282E] leading-relaxed">
+                Forma parte de NutriDiversa. Podrás participar en la Asamblea General, aportar ideas
+                y contribuir a las decisiones de la asociación. Tu cuota nos ayuda a seguir
+                preparando recursos sobre alimentación y nutrición para más personas y familias.
               </p>
             </div>
             <div className="pt-2">

@@ -557,23 +557,25 @@ export const PrivacidadView: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-[#FFFDF8] rounded-xl border border-[#E6E2D8] p-4 space-y-1">
+            <div className="bg-[#FFFDF8] rounded-xl border border-[#E6E2D8] p-4 space-y-1.5">
               <h3 className="font-bold text-[#1D3532]">
-                c) Solicitudes de alta como persona asociada:
+                c) Solicitudes de información para asociarse y alta posterior:
               </h3>
               <p>
-                <strong>Finalidad:</strong> Gestionar el primer contacto para tramitar la admisión
-                como persona asociada conforme a los Estatutos y, en su caso, emitir el justificante
-                de cuota correspondiente.
+                <strong>Solicitud inicial de información (web):</strong> En el formulario de{' '}
+                <em>«Quiero ser socio»</em> únicamente se solicita el{' '}
+                <strong>correo electrónico</strong> con la finalidad exclusiva de responder y
+                explicar cómo asociarse a NutriDiversa. Base jurídica: consentimiento de la persona
+                interesada al iniciar la solicitud (art. 6.1.a RGPD).
               </p>
               <p>
-                <strong>Datos tratados:</strong> Nombre y apellidos, correo electrónico, tipo de
-                solicitud y, de forma opcional, teléfono de contacto. En el primer contacto web no
-                se solicita DNI/NIE.
-              </p>
-              <p>
-                <strong>Base jurídica:</strong> Aplicación de medidas precontractuales o
-                estatutarias a petición de la persona interesada (art. 6.1.b RGPD).
+                <strong>Trámite posterior de alta como persona asociada:</strong> Si posteriormente
+                decides formalizar el alta, los datos adicionales necesarios, el canal definitivo y
+                los detalles de gestión estatutaria y emisión de justificantes se informarán de
+                forma separada antes de la inscripción.{' '}
+                <span className="italic text-[#4A5560]">
+                  (Pendiente de validación expresa por la Junta Directiva de NutriDiversa.)
+                </span>
               </p>
             </div>
 
@@ -612,6 +614,37 @@ export const PrivacidadView: React.FC = () => {
               <p>
                 <strong>Base jurídica:</strong> Consentimiento expreso, específico y revocable en
                 cualquier momento (art. 6.1.a RGPD).
+              </p>
+            </div>
+
+            <div className="bg-[#FFFDF8] rounded-xl border border-[#E6E2D8] p-4 space-y-1.5">
+              <h3 className="font-bold text-[#1D3532]">
+                f) Cuestionario «NutriDiversa te escucha»:
+              </h3>
+              <p>
+                <strong>Finalidad:</strong> Conocer qué temas sobre alimentación y nutrición
+                interesan a las personas y familias para orientar los próximos recursos y
+                actividades informativas de la asociación.
+              </p>
+              <p>
+                <strong>Datos tratados:</strong> Únicamente las respuestas seleccionadas en las tres
+                preguntas del cuestionario (y, en su caso, el nombre breve del tema en «Otro tema»,
+                máximo 50 caracteres). Este cuestionario no pide nombre, correo electrónico ni datos
+                de salud.
+              </p>
+              <p>
+                <strong>Tratamiento técnico y conservación:</strong> Las respuestas se remiten por
+                correo electrónico al buzón oficial{' '}
+                <a href="mailto:info@nutridiversa.org" className="underline font-bold text-[#1D3532]">
+                  info@nutridiversa.org
+                </a>{' '}
+                a través de la pasarela de envío Web3Forms (sin almacenamiento en base de datos
+                externa de respuestas; el proveedor recibe la dirección IP de forma transitoria en
+                la petición HTTP por seguridad anti-spam).{' '}
+                <span className="italic text-[#4A5560]">
+                  (La activación definitiva, plazos de conservación y validación del proveedor
+                  quedan pendientes de aprobación expresa de NutriDiversa.)
+                </span>
               </p>
             </div>
           </section>

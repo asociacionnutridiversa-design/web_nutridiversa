@@ -81,6 +81,10 @@ export const TeEscuchaView: React.FC = () => {
       setErrorMsg('Has seleccionado «Otro tema». Por favor, escribe el nombre del tema (máx. 50 caracteres).');
       return;
     }
+    if (q3.includes('Otro tema.') && otherTopicText.length > 50) {
+      setErrorMsg('El campo «¿Cuál?» supera el límite máximo de 50 caracteres.');
+      return;
+    }
 
     const payload = {
       timestamp: new Date().toISOString(),
@@ -160,7 +164,9 @@ export const TeEscuchaView: React.FC = () => {
         <div className="space-y-1.5 max-w-3xl">
           <div className="flex items-center gap-2 text-[#A94F1D]">
             <MessageSquareHeart className="w-5 h-5" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-wider">Cuestionario anónimo</span>
+            <span className="text-xs font-bold uppercase tracking-wider">
+              Escucha comunitaria
+            </span>
           </div>
           <h1 className="text-[clamp(1.65rem,4vw,2.5rem)] font-bold text-[#1D3532] leading-tight">
             NutriDiversa te escucha
@@ -259,12 +265,18 @@ export const TeEscuchaView: React.FC = () => {
 
             {/* En escritorio: Preguntas 1 y 2 lado a lado; en móvil: vertical */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-              {/* Pregunta 1 */}
-              <fieldset className="min-w-0 w-full bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 flex flex-col justify-between space-y-3 shadow-2xs">
-                <legend className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
-                  1. ¿Para quién buscas información sobre alimentación?
-                </legend>
-                <p className="text-xs text-[#A94F1D] font-semibold">Marca una opción.</p>
+              {/* Pregunta 1 (enunciado dentro de la tarjeta con el mismo padding que Q3) */}
+              <div
+                role="radiogroup"
+                aria-labelledby="q1-heading"
+                className="min-w-0 w-full bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 flex flex-col justify-between space-y-3 shadow-2xs"
+              >
+                <div className="space-y-1">
+                  <h2 id="q1-heading" className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
+                    1. ¿Para quién buscas información sobre alimentación?
+                  </h2>
+                  <p className="text-xs text-[#A94F1D] font-semibold">Marca una opción.</p>
+                </div>
 
                 <div className="space-y-2 pt-1">
                   {q1Options.map((opt) => (
@@ -288,14 +300,20 @@ export const TeEscuchaView: React.FC = () => {
                     </label>
                   ))}
                 </div>
-              </fieldset>
+              </div>
 
-              {/* Pregunta 2 */}
-              <fieldset className="min-w-0 w-full bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 flex flex-col justify-between space-y-3 shadow-2xs">
-                <legend className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
-                  2. Cuando tienes dudas sobre alimentación, ¿encuentras información fácil de entender?
-                </legend>
-                <p className="text-xs text-[#A94F1D] font-semibold">Marca una opción.</p>
+              {/* Pregunta 2 (enunciado dentro de la tarjeta con el mismo padding que Q3) */}
+              <div
+                role="radiogroup"
+                aria-labelledby="q2-heading"
+                className="min-w-0 w-full bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 flex flex-col justify-between space-y-3 shadow-2xs"
+              >
+                <div className="space-y-1">
+                  <h2 id="q2-heading" className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
+                    2. Cuando tienes dudas sobre alimentación, ¿encuentras información fácil de entender?
+                  </h2>
+                  <p className="text-xs text-[#A94F1D] font-semibold">Marca una opción.</p>
+                </div>
 
                 <div className="space-y-2 pt-1">
                   {q2Options.map((opt) => (
@@ -319,15 +337,19 @@ export const TeEscuchaView: React.FC = () => {
                     </label>
                   ))}
                 </div>
-              </fieldset>
+              </div>
             </div>
 
             {/* Pregunta 3 a todo el ancho */}
-            <fieldset className="min-w-0 w-full bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 space-y-3 shadow-2xs">
+            <div
+              role="group"
+              aria-labelledby="q3-heading"
+              className="min-w-0 w-full bg-white rounded-2xl border border-[#1D3532]/20 p-4 sm:p-5 space-y-3 shadow-2xs"
+            >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                <legend className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
+                <h2 id="q3-heading" className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
                   3. ¿Sobre qué temas te gustaría encontrar información?
-                </legend>
+                </h2>
                 <span className="text-xs text-[#A94F1D] font-bold">
                   Puedes marcar hasta dos opciones. ({q3.length} de 2 seleccionadas)
                 </span>
@@ -382,9 +404,9 @@ export const TeEscuchaView: React.FC = () => {
                     type="text"
                     maxLength={50}
                     value={otherTopicText}
-                    onChange={(e) => setOtherTopicText(e.target.value)}
+                    onChange={(e) => setOtherTopicText(e.target.value.slice(0, 50))}
                     placeholder="Escribe el nombre del tema"
-                    className="w-full px-3 py-2 rounded-xl border border-[#1D3532]/30 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D3532]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#1D3532]/30 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D3532]"
                   />
 
                   <p className="text-[11px] text-[#A94F1D] font-medium">
@@ -392,13 +414,26 @@ export const TeEscuchaView: React.FC = () => {
                   </p>
                 </div>
               )}
-            </fieldset>
+            </div>
 
             {/* Botón de envío e indicaciones */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2">
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-[#20282E]/90">
-                <ShieldCheck className="w-4 h-4 text-[#1D3532] shrink-0" aria-hidden="true" />
-                <span>Este cuestionario no pide tu nombre ni tu correo electrónico.</span>
+              <div className="flex items-start sm:items-center gap-2 text-xs sm:text-sm text-[#20282E]/90">
+                <ShieldCheck className="w-4 h-4 text-[#1D3532] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+                <span>
+                  Este cuestionario no pide tu nombre ni tu correo electrónico. Consulta nuestra{' '}
+                  <a
+                    href="/privacidad"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('/privacidad');
+                    }}
+                    className="underline font-bold text-[#1D3532] hover:text-[#A94F1D]"
+                  >
+                    Política de privacidad
+                  </a>
+                  .
+                </span>
               </div>
 
               <button

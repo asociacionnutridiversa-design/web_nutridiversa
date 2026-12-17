@@ -5,6 +5,7 @@ import {
   MapPin,
   HeartHandshake,
   ArrowRight,
+  MessageSquareHeart,
 } from 'lucide-react';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { INSTITUTIONAL_DATA, TRUST_BAND_ITEMS } from '../../data/associationData';
@@ -36,8 +37,8 @@ export const HomeView: React.FC = () => {
           </p>
 
           {/* Título principal de la página con fluid clamp */}
-          <h1 className="text-[clamp(1.65rem,4.5vw,2.65rem)] font-bold text-[#1D3532] leading-[1.2]">
-            Alimentación y nutrición accesibles para personas con discapacidad y sus familias
+          <h1 className="text-[clamp(1.75rem,4.5vw,2.75rem)] font-bold text-[#1D3532] leading-[1.2]">
+            Alimentación y nutrición accesibles
           </h1>
 
           {/* Párrafo de bienvenida */}
@@ -109,6 +110,41 @@ export const HomeView: React.FC = () => {
           </aside>
         </div>
       </div>
+
+      {/* 5b. Tarjeta «NutriDiversa te escucha» (entre presentación/proyecto piloto y datos institucionales) */}
+      <section
+        aria-labelledby="home-te-escucha-heading"
+        className="w-full bg-[#E5EEE4] rounded-2xl border border-[#1D3532]/20 p-5 sm:p-6 shadow-2xs"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-2 max-w-3xl">
+            <div className="flex items-center gap-2 text-[#A94F1D]">
+              <MessageSquareHeart className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <h2
+                id="home-te-escucha-heading"
+                className="text-[1.25rem] lg:text-[1.375rem] font-bold text-[#1D3532] leading-snug"
+              >
+                NutriDiversa te escucha
+              </h2>
+            </div>
+            <p className="text-base text-[#20282E] leading-relaxed">
+              ¿Qué dudas sobre alimentación aparecen en tu día a día? Queremos conocer qué temas te
+              interesan para preparar recursos y actividades informativas.
+            </p>
+          </div>
+
+          <div className="shrink-0 w-full lg:w-auto">
+            <a
+              href="/nutridiversa-te-escucha"
+              onClick={(e) => handleNav(e, '/nutridiversa-te-escucha')}
+              className="inline-flex items-center justify-center w-full lg:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-base transition-colors shadow-xs text-center focus:outline-none focus:ring-2 focus:ring-[#1D3532]"
+            >
+              <span>Responder a tres preguntas sobre alimentación</span>
+              <ArrowRight className="w-4 h-4 ml-2 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* 6. Parte inferior — Fichas institucionales (Naturaleza, Alcance, Ubicación, Enfoque) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[#1D3532]/15">

@@ -274,20 +274,22 @@ export const ContactoView: React.FC = () => {
                 </div>
               )}
 
-              {/* 1. Nombre (opcional) */}
-              <div>
-                <label htmlFor="contact-nombre-input" className="block text-xs font-bold text-[#1D3532] mb-1">
-                  Nombre (opcional)
-                </label>
-                <input
-                  id="contact-nombre-input"
-                  type="text"
-                  value={nombre}
-                  onChange={(e) => setNombre(e.target.value)}
-                  placeholder="Tu nombre o alias"
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#1D3532]/30 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D3532] bg-white"
-                />
-              </div>
+              {/* 1. Nombre (opcional) — oculto en motivo=socio, donde solo se solicita correo electrónico */}
+              {motivo !== 'socio' && (
+                <div>
+                  <label htmlFor="contact-nombre-input" className="block text-xs font-bold text-[#1D3532] mb-1">
+                    Nombre (opcional)
+                  </label>
+                  <input
+                    id="contact-nombre-input"
+                    type="text"
+                    value={nombre}
+                    onChange={(e) => setNombre(e.target.value)}
+                    placeholder="Tu nombre o alias"
+                    className="w-full px-3.5 py-2 rounded-xl border border-[#1D3532]/30 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D3532] bg-white"
+                  />
+                </div>
+              )}
 
               {/* 2. Correo electrónico (obligatorio) */}
               <div>
@@ -336,7 +338,7 @@ export const ContactoView: React.FC = () => {
                     maxLength={500}
                     value={mensaje}
                     onChange={(e) => {
-                      setMensaje(e.target.value);
+                      setMensaje(e.target.value.slice(0, 500));
                       if (errorMsg) setErrorMsg(null);
                     }}
                     placeholder={
@@ -401,6 +403,8 @@ export const ContactoView: React.FC = () => {
                     ? 'Enviando...'
                     : motivo === 'socio'
                     ? 'Solicitar información'
+                    : motivo === 'colaboracion'
+                    ? 'Enviar propuesta'
                     : 'Enviar mensaje'}
                 </button>
               </div>

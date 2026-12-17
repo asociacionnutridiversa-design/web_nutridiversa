@@ -86,32 +86,24 @@ export const Header: React.FC = () => {
         Saltar al contenido principal
       </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[72px] py-2 flex items-center justify-between gap-2">
-        {/* Izquierda: Logotipo Oficial de NutriDiversa (horizontal en escritorio, cuadrado/compacto en espacios reducidos o móvil) */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[76px] py-2 flex items-center justify-between gap-2 lg:gap-3">
+        {/* Izquierda: Logotipo Oficial de NutriDiversa ampliado y sin márgenes vacíos */}
         <a
           href="/"
           onClick={(e) => handleNavClick(e, '/')}
-          className="inline-flex items-center min-h-[44px] py-1 rounded-lg shrink-0"
-          aria-label="Logotipo de la Asociación NutriDiversa"
+          className="inline-flex items-center min-h-[44px] py-0.5 rounded-lg shrink min-w-0"
+          aria-label="Logotipo de la Asociación NutriDiversa — Ir a Inicio"
         >
-          {/* Versión horizontal oficial para escritorio/tablet */}
-          <span className="hidden sm:flex flex-col justify-center">
+          <span className="flex flex-col justify-center min-w-0">
             <img
               src={INSTITUTIONAL_DATA.logoUrl}
               alt="Logotipo de la Asociación NutriDiversa"
-              className="h-10 lg:h-11 w-auto object-contain select-none"
+              className="h-[38px] min-[375px]:h-[44px] sm:h-[48px] lg:h-[52px] w-auto max-w-full sm:max-w-none object-contain select-none"
             />
-            <span className="hidden xl:block text-[11px] font-bold tracking-wide text-[#1D3532] leading-tight mt-0.5 pl-1">
+            <span className="hidden xl:block text-[0.6875rem] font-bold tracking-wide text-[#1D3532] leading-tight mt-0.5 pl-1">
               — Asociación de Nutrición en la Discapacidad —
             </span>
           </span>
-
-          {/* Versión cuadrada/compacta oficial para espacios reducidos o móvil */}
-          <img
-            src={INSTITUTIONAL_DATA.squareLogoUrl}
-            alt="Logotipo de la Asociación NutriDiversa"
-            className="sm:hidden h-12 w-auto object-contain select-none"
-          />
         </a>
 
         {/* Centro: Menú de navegación en el orden exacto (visible en >= 1024px) */}
@@ -131,7 +123,7 @@ export const Header: React.FC = () => {
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded-xl text-[0.96rem] font-bold transition-colors ${
+                className={`inline-flex items-center justify-center min-h-[44px] px-2.5 xl:px-3 py-2 rounded-xl text-[0.9375rem] font-bold transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-[#EAF5EF] text-[#1D3532] underline decoration-2 underline-offset-4'
                     : 'text-[#1D3532] hover:bg-[#EAF5EF]/70'
@@ -144,7 +136,7 @@ export const Header: React.FC = () => {
         </nav>
 
         {/* Derecha: Opciones de lectura + Menú móvil */}
-        <div className="flex items-center gap-2 shrink-0" ref={dropdownRef}>
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0" ref={dropdownRef}>
           <div className="relative">
             <button
               type="button"
@@ -152,7 +144,7 @@ export const Header: React.FC = () => {
               aria-expanded={readingMenuOpen}
               aria-haspopup="dialog"
               aria-controls="reading-options-panel"
-              className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-xl border text-sm font-bold transition-colors ${
+              className={`inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-3.5 py-2 rounded-xl border text-sm font-bold transition-colors ${
                 readingMenuOpen || easyReading || highContrast || fontScale !== '100' || isSpeaking
                   ? 'bg-[#EAF5EF] border-[#1D3532] text-[#1D3532]'
                   : 'bg-white border-[#1D3532]/25 text-[#1D3532] hover:bg-[#EAF5EF]'
